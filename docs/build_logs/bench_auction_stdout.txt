@@ -1,0 +1,13 @@
+machine: map[cpu:Intel(R) Xeon(R) Processor @ 2.30GHz go:go1.24.7 goarch:amd64 gomaxprocs:4 goos:linux kernel:6.18.44-fc-v880 mem:16473316 kB num_cpu:4 os:Ubuntu 24.04.5 LTS]
+inproc  | S1 4 участника, все быстрые                        | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 0.609 p95 1.090 p99 1.162 max 1.889 ms | >200ms 0 | inflight<=4 | lag p50 0.563 svc p50 0.036
+inproc  | S2 4 участника, один молчит                        | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 101.199 p95 101.904 p99 102.068 max 103.194 ms | >200ms 0 | inflight<=36 | lag p50 0.555 svc p50 100.659
+inproc  | S3 50 одновременных тендеров, все быстрые          | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 0.999 p95 2.902 p99 3.471 max 3.728 ms | >200ms 0 | inflight<=49 | lag p50 0.701 svc p50 0.289
+inproc  | S4 50 одновременных тендеров, один молчит          | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 101.379 p95 102.275 p99 103.692 max 104.826 ms | >200ms 0 | inflight<=50 | lag p50 0.710 svc p50 100.685
+inproc  | S5 ставка 300 мс (старое ADR-0009), один молчит    | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 301.157 p95 301.923 p99 302.115 max 305.057 ms | >200ms 2000 | inflight<=88 | lag p50 0.544 svc p50 300.641
+inproc  | S6 4 участника, все быстрые, 2000 тендеров/с       | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 0.566 p95 1.067 p99 1.129 max 1.276 ms | >200ms 0 | inflight<=7 | lag p50 0.531 svc p50 0.031
+grpc    | S1 4 участника, все быстрые                        | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 0.819 p95 1.371 p99 1.907 max 3.364 ms | >200ms 0 | inflight<=4 | lag p50 0.531 svc p50 0.265
+grpc    | S2 4 участника, один молчит                        | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 101.101 p95 101.866 p99 102.096 max 103.708 ms | >200ms 0 | inflight<=36 | lag p50 0.531 svc p50 100.574
+grpc    | S3 50 одновременных тендеров, все быстрые          | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 4.832 p95 7.399 p99 8.166 max 8.470 ms | >200ms 0 | inflight<=50 | lag p50 0.897 svc p50 3.757
+grpc    | S4 50 одновременных тендеров, один молчит          | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 101.383 p95 104.199 p99 106.160 max 107.497 ms | >200ms 0 | inflight<=50 | lag p50 0.895 svc p50 100.363
+grpc    | S5 ставка 300 мс (старое ADR-0009), один молчит    | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 301.113 p95 301.928 p99 302.185 max 304.922 ms | >200ms 2000 | inflight<=88 | lag p50 0.536 svc p50 300.597
+grpc    | S6 4 участника, все быстрые, 2000 тендеров/с       | n=2000 ok=2000 none=0 fail=0 wrong=0 | p50 0.850 p95 3.264 p99 4.828 max 5.976 ms | >200ms 0 | inflight<=21 | lag p50 0.254 svc p50 0.381

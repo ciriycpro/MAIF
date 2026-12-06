@@ -1,0 +1,2 @@
+### go vet ./... (и -tags llm)
+exit=0

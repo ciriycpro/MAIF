@@ -30,3 +30,7 @@ Thumbs.db
 # Env
 .env
 .env.local
+
+# Stand artifacts (scripts/prepare-compose.sh)
+deploy/flink-lib/
+deploy/m2/

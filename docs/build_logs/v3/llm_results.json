@@ -1,0 +1,61 @@
+{
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-chat",
+  "results": [
+    {
+      "name": "llm_call_short_prompt",
+      "n": 40,
+      "p50_ms": 845.567,
+      "p95_ms": 1079.375,
+      "p99_ms": 1205.202,
+      "max_ms": 1205.202,
+      "min_ms": 546.072,
+      "errors": 0,
+      "note": "max_tokens=5, temperature=0, sequential"
+    },
+    {
+      "name": "tender_with_llm_bidder_bid100ms",
+      "n": 20,
+      "p50_ms": 100.724,
+      "p95_ms": 101.017,
+      "p99_ms": 101.245,
+      "max_ms": 101.245,
+      "min_ms": 100.176,
+      "errors": 0,
+      "note": "LLM bidder silent in 20/20 tenders, llm wins 0"
+    },
+    {
+      "name": "llm_bidder_call_until_cancel_bid100ms",
+      "n": 20,
+      "p50_ms": 100.752,
+      "p95_ms": 101.105,
+      "p99_ms": 101.264,
+      "max_ms": 101.264,
+      "min_ms": 100.345,
+      "errors": 0,
+      "note": "LLM call is cancelled at the bid deadline"
+    },
+    {
+      "name": "tender_with_llm_bidder_bid10s",
+      "n": 10,
+      "p50_ms": 741.907,
+      "p95_ms": 1282.178,
+      "p99_ms": 1282.178,
+      "max_ms": 1282.178,
+      "min_ms": 595.161,
+      "errors": 0,
+      "note": "LLM bidder silent in 0/10 tenders, llm wins 10"
+    },
+    {
+      "name": "llm_bidder_call_bid10s",
+      "n": 10,
+      "p50_ms": 741.727,
+      "p95_ms": 1282.003,
+      "p99_ms": 1282.003,
+      "max_ms": 1282.003,
+      "min_ms": 594.981,
+      "errors": 0,
+      "note": "full LLM call (JSON bid, max_tokens=30)"
+    }
+  ]
+}

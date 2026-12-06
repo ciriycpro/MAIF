@@ -1,0 +1,89 @@
+{
+  "discovered_agents": [
+    "pump-agent-1",
+    "pump-agent-2",
+    "pump-agent-3",
+    "operator-desk"
+  ],
+  "policy_allowed": true,
+  "winner": "pump-agent-2",
+  "winning_amount": 11,
+  "bids": [
+    "pump-agent-1",
+    "pump-agent-2",
+    "pump-agent-3"
+  ],
+  "tender_ms": 6.961,
+  "mcp_calls": {
+    "maif.bid.estimate": 3,
+    "maif.inference.complete": 3
+  },
+  "inference_calls": 3,
+  "hitl_states": [
+    "TASK_STATE_INPUT_REQUIRED",
+    "TASK_STATE_COMPLETED"
+  ],
+  "kafka_events_read_committed": [
+    "tender_awarded",
+    "assignment_approved"
+  ],
+  "state_primary": {
+    "agreement": "09edb238-6860-4508-8e15-62429bf0676d",
+    "amount": 11,
+    "status": "approved",
+    "winner": "pump-agent-2"
+  },
+  "state_cache": {
+    "agreement": "09edb238-6860-4508-8e15-62429bf0676d",
+    "amount": 11,
+    "status": "approved",
+    "winner": "pump-agent-2"
+  },
+  "graph_backend": "neo4j",
+  "graph_relation": "(agent:pump-agent-2)-[:ASSIGNED]-\u003e(task:T-E2E-1)",
+  "document_backend": "mongodb",
+  "document": {
+    "Deadline": "0001-01-01T00:00:00Z",
+    "ID": "09edb238-6860-4508-8e15-62429bf0676d",
+    "Participants": [
+      "pump-agent-2"
+    ],
+    "SignedAt": "2026-11-27T00:37:52.165454602Z",
+    "StartTime": "2026-11-27T00:37:52.165454602Z",
+    "Status": "awarded",
+    "TaskID": "T-E2E-1",
+    "Terms": {
+      "amount": 11,
+      "auction_id": "629cc44b-c51d-4f7a-abc8-33e21874ac5d",
+      "currency": "units",
+      "estimated_duration": 60000000000,
+      "quality_estimate": 0.9
+    },
+    "WinningBid": {
+      "Amount": 11,
+      "Currency": "units",
+      "Guarantees": null,
+      "Resources": {
+        "CPUCores": 0,
+        "GPU": false,
+        "Memory": 0,
+        "Network": 0,
+        "Storage": 0
+      }
+    }
+  },
+  "spans": [
+    "a2a.discover",
+    "rules.opa.setpoint",
+    "auction.coordinate",
+    "a2a.hitl.approval",
+    "kafka.transaction",
+    "state.save",
+    "agent.planner.tender"
+  ],
+  "metrics": {
+    "maif_auction_tender_duration_seconds_count{status=\"awarded\"}": "1",
+    "maif_auction_tenders_total{status=\"awarded\"}": "1"
+  },
+  "total_ms": 3282.774
+}

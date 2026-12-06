@@ -1,0 +1,3 @@
+    drools_integration_test.go:36: KIE Server: 12.5 bar → allow=true; 18 bar → allow=false reasons=[pressure above limit]; fired=1
+--- PASS: TestKIEReal_Setpoint (0.14s)
+ok  	github.com/ciriycpro/maif/rules/drools	0.149s

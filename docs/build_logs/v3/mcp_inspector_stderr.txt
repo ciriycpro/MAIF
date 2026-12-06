@@ -1,0 +1,7 @@
+Schema portability: 0 errors, 3 warnings across 1 tool. Re-run with --strict for details.
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+inspector 2.16.0

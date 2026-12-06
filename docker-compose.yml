@@ -1,0 +1,92 @@
+# МАИФ v3 — сервисы для интеграционных тестов, maif-e2e и бенчмарка.
+# Порты на хосте совпадают с переменными scripts/test-env.sh.
+# Подготовка (один раз): scripts/prepare-compose.sh — коннектор Flink-Kafka и kjar правил Drools.
+name: maif
+
+services:
+  kafka:
+    image: apache/kafka:3.7.0
+    ports: ["9092:9092"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: HOST://0.0.0.0:9092,INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:9092,INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+  postgres:
+    image: postgres:16
+    ports: ["5432:5432"]
+    environment: {POSTGRES_USER: maif, POSTGRES_PASSWORD: maif, POSTGRES_DB: maif}
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    ports: ["5672:5672", "15672:15672"]
+
+  mongo:
+    image: mongo:8.0.38
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports: ["27017:27017"]
+    healthcheck: # инициализация replica set (транзакции и change streams)
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try{rs.status().ok}catch(e){rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok}"]
+      interval: 5s
+      retries: 30
+
+  neo4j:
+    image: neo4j:5.26.34-community
+    ports: ["7474:7474", "7687:7687"]
+    environment: {NEO4J_AUTH: neo4j/maif-test-pass}
+
+  flink-jobmanager:
+    image: flink:1.20.3-scala_2.12-java17
+    command: jobmanager
+    ports: ["8081:8081"]
+    environment:
+      FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager"
+    volumes: ["./deploy/flink-lib/flink-sql-connector-kafka-3.3.0-1.20.jar:/opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar:ro"]
+
+  flink-taskmanager:
+    image: flink:1.20.3-scala_2.12-java17
+    command: taskmanager
+    depends_on: [flink-jobmanager]
+    environment:
+      FLINK_PROPERTIES: "jobmanager.rpc.address: flink-jobmanager\ntaskmanager.numberOfTaskSlots: 4"
+    volumes: ["./deploy/flink-lib/flink-sql-connector-kafka-3.3.0-1.20.jar:/opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar:ro"]
+
+  flink-sql-gateway:
+    image: flink:1.20.3-scala_2.12-java17
+    command: ["/opt/flink/bin/sql-gateway.sh", "start-foreground", "-Dsql-gateway.endpoint.rest.address=0.0.0.0", "-Drest.address=flink-jobmanager", "-Djobmanager.rpc.address=flink-jobmanager"]
+    depends_on: [flink-jobmanager]
+    ports: ["8083:8083"]
+    volumes: ["./deploy/flink-lib/flink-sql-connector-kafka-3.3.0-1.20.jar:/opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar:ro"]
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports: ["4317:4317", "4318:4318", "16686:16686"]
+
+  tempo:
+    image: grafana/tempo:3.1.1
+    command: ["-config.file=/etc/tempo.yaml"]
+    ports: ["14318:4318", "3200:3200"]
+    volumes: ["./deploy/tempo.yaml:/etc/tempo.yaml:ro"]
+
+  zipkin:
+    image: openzipkin/zipkin:3.6.1
+    ports: ["9412:9411"]
+
+  kie-server:
+    image: jboss/kie-server-showcase:7.61.0.Final
+    ports: ["8080:8080"]
+    environment: {KIE_SERVER_ID: maif-kie}
+    volumes: ["./deploy/m2/com/ciriycpro:/opt/jboss/.m2/repository/com/ciriycpro:ro"]

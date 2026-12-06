@@ -1,0 +1,36 @@
+ack=50ms seed=1 | a2a-jsonrpc              | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=774 none=1221 fail=5 wrong=93 | sel p50 50.69 p99 156.42 max 166.22 >200 0 | full p50 105.88 p95 199.49 p99 219.70 max 305.82 >200 98 | conns new 5238 mcp 0 fresh 296 
+ack=50ms seed=1 | CPU user 2.918 s sys 0.716 s wall 1.064 s
+ack=50ms seed=2 | a2a-jsonrpc              | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=940 none=1060 fail=0 wrong=16 | sel p50 8.55 p99 129.40 max 254.13 >200 6 | full p50 100.10 p95 171.41 p99 243.31 max 307.13 >200 39 | conns new 4842 mcp 0 fresh 570 
+ack=50ms seed=2 | CPU user 2.764 s sys 0.619 s wall 1.087 s
+ack=50ms seed=3 | a2a-jsonrpc              | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=1993 none=7 fail=0 wrong=71 | sel p50 8.29 p99 116.44 max 155.08 >200 0 | full p50 11.06 p95 127.83 p99 168.45 max 211.21 >200 5 | conns new 634 mcp 0 fresh 163 
+ack=50ms seed=3 | CPU user 2.913 s sys 0.453 s wall 1.096 s
+ack=0s seed=1 | a2a-jsonrpc              | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=25 | sel p50 5.61 p99 143.42 max 179.58 >200 0 | full p50 5.61 p95 124.16 p99 143.42 max 179.59 >200 0 | conns new 741 mcp 0 fresh 174 
+ack=0s seed=1 | CPU user 2.427 s sys 0.366 s wall 1.036 s
+ack=0s seed=2 | a2a-jsonrpc              | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=1509 none=491 fail=0 wrong=325 | sel p50 10.01 p99 147.22 max 204.65 >200 1 | full p50 77.52 p95 136.08 p99 156.57 max 204.65 >200 1 | conns new 3819 mcp 0 fresh 286 
+ack=0s seed=2 | CPU user 2.579 s sys 0.504 s wall 1.074 s
+ack=0s seed=3 | a2a-jsonrpc              | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=1999 none=1 fail=0 wrong=84 | sel p50 3.52 p99 138.60 max 165.00 >200 0 | full p50 3.54 p95 116.26 p99 138.51 max 165.00 >200 0 | conns new 1145 mcp 0 fresh 100 
+ack=0s seed=3 | CPU user 2.536 s sys 0.366 s wall 1.069 s
+ack=50ms seed=1 | a2a-jsonrpc-tls          | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=1011 none=958 fail=31 wrong=94 | sel p50 100.05 p99 130.67 max 161.35 >200 0 | full p50 140.12 p95 203.97 p99 239.32 max 266.96 >200 133 | conns new 181 mcp 0 fresh 3 
+ack=50ms seed=1 | CPU user 3.817 s sys 0.336 s wall 1.161 s
+ack=50ms seed=2 | a2a-jsonrpc-tls          | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=38 | sel p50 12.77 p99 56.52 max 68.95 >200 0 | full p50 22.26 p95 86.62 p99 101.20 max 112.40 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=50ms seed=2 | CPU user 3.394 s sys 0.357 s wall 1.098 s
+ack=50ms seed=3 | a2a-jsonrpc-tls          | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 6.36 p99 30.22 max 35.44 >200 0 | full p50 11.17 p95 38.91 p99 47.09 max 54.30 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=50ms seed=3 | CPU user 3.335 s sys 0.408 s wall 1.092 s
+ack=0s seed=1 | a2a-jsonrpc-tls          | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 5.19 p99 36.58 max 43.18 >200 0 | full p50 5.20 p95 27.69 p99 36.58 max 43.19 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=0s seed=1 | CPU user 2.864 s sys 0.336 s wall 1.046 s
+ack=0s seed=2 | a2a-jsonrpc-tls          | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 5.28 p99 50.66 max 58.79 >200 0 | full p50 5.29 p95 35.40 p99 50.66 max 58.79 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=0s seed=2 | CPU user 2.896 s sys 0.333 s wall 1.062 s
+ack=0s seed=3 | a2a-jsonrpc-tls          | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 6.34 p99 84.96 max 91.23 >200 0 | full p50 6.34 p95 61.01 p99 84.96 max 91.23 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=0s seed=3 | CPU user 3.194 s sys 0.296 s wall 1.071 s
+ack=50ms seed=1 | a2a-grpc                 | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 5.48 p99 20.48 max 26.33 >200 0 | full p50 8.11 p95 22.04 p99 27.14 max 32.91 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=50ms seed=1 | CPU user 3.175 s sys 0.381 s wall 1.062 s
+ack=50ms seed=2 | a2a-grpc                 | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 6.87 p99 36.58 max 50.34 >200 0 | full p50 10.01 p95 44.60 p99 60.26 max 82.06 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=50ms seed=2 | CPU user 3.372 s sys 0.350 s wall 1.088 s
+ack=50ms seed=3 | a2a-grpc                 | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 10.14 p99 44.00 max 58.71 >200 0 | full p50 15.37 p95 53.89 p99 69.25 max 89.24 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=50ms seed=3 | CPU user 3.560 s sys 0.337 s wall 1.093 s
+ack=0s seed=1 | a2a-grpc                 | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 3.50 p99 18.79 max 23.57 >200 0 | full p50 3.52 p95 12.95 p99 18.80 max 23.57 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=0s seed=1 | CPU user 2.813 s sys 0.320 s wall 1.038 s
+ack=0s seed=2 | a2a-grpc                 | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=2 | sel p50 4.15 p99 100.15 max 119.01 >200 0 | full p50 4.16 p95 61.17 p99 100.15 max 119.01 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=0s seed=2 | CPU user 2.653 s sys 0.373 s wall 1.059 s
+ack=0s seed=3 | a2a-grpc                 | S6 4 участника, все быстрые, 2000 тендеров/с     | n=2000 ok=2000 none=0 fail=0 wrong=0 | sel p50 2.62 p99 9.28 max 11.43 >200 0 | full p50 2.62 p95 7.37 p99 9.28 max 11.43 >200 0 | conns new 0 mcp 0 fresh 0 
+ack=0s seed=3 | CPU user 2.592 s sys 0.348 s wall 1.063 s

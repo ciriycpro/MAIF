@@ -1,0 +1,9 @@
+=== RUN   TestFlinkReal_TumblingWindowOverKafka
+    flink_integration_test.go:101: Flink 1.20.3: 1 taskmanagers, 4/4 slots free
+    flink_integration_test.go:137: submitted Flink job b277961820ab3eee4d585fae94bbc3a0 in 3.168397212s
+    flink_integration_test.go:171: first window result 6.334878165s after submit, all 8 windows in 6.335145775s
+    flink_integration_test.go:175: job b277961820ab3eee4d585fae94bbc3a0 state RUNNING
+    flink_integration_test.go:191: Flink == streaming/engine on 8 windows: [2026-11-26 12:00:00 gas 2026-11-26 12:00:00 pump 2026-11-26 12:00:05 gas 2026-11-26 12:00:05 pump 2026-11-26 12:00:10 gas 2026-11-26 12:00:10 pump 2026-11-26 12:00:15 gas 2026-11-26 12:00:15 pump]
+--- PASS: TestFlinkReal_TumblingWindowOverKafka (6.63s)
+PASS
+ok  	github.com/ciriycpro/maif/streaming/flink	7.640s

@@ -1,0 +1,7 @@
+    collectors_integration_test.go:74: Jaeger: trace c3fc59056b49411b00503a34ed396c74 found (2 spans, service maif-it-jaeger-1795739518189390281)
+--- PASS: TestCollector_Jaeger (0.51s)
+    collectors_integration_test.go:86: Tempo: trace 6aa16b4e034b04c96f3ab84b0b18e533 found
+--- PASS: TestCollector_Tempo (0.01s)
+    collectors_integration_test.go:98: Zipkin: trace 85367a0fdf9f1c57e90a5b08702c571e found
+--- PASS: TestCollector_Zipkin (0.04s)
+ok  	github.com/ciriycpro/maif/otel	1.577s

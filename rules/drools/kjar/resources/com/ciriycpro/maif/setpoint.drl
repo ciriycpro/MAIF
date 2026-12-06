@@ -1,0 +1,16 @@
+package com.ciriycpro.maif
+
+rule "pressure within limit"
+when
+    $f : Fact( pressure_bar <= 16 )
+then
+    $f.setAllow(true);
+end
+
+rule "pressure above limit"
+when
+    $f : Fact( pressure_bar > 16 )
+then
+    $f.setAllow(false);
+    $f.getReasons().add("pressure above limit");
+end

@@ -1,0 +1,1801 @@
+a2a [package a2a] const DefaultHeartbeatInterval
+a2a [package a2a] const DefaultHeartbeatTTL
+a2a [package a2a] const ExtensionURI
+a2a [package a2a] const KindAward
+a2a [package a2a] const KindAwardAck
+a2a [package a2a] const KindBid
+a2a [package a2a] const KindCallForBids
+a2a [package a2a] const KindHeartbeat
+a2a [package a2a] const KindHeartbeatAck
+a2a [package a2a] const KindPing
+a2a [package a2a] const KindPong
+a2a [package a2a] const MetaCausation
+a2a [package a2a] const MetaCorrelation
+a2a [package a2a] const MetaEncoding
+a2a [package a2a] const MetaExpiration
+a2a [package a2a] const MetaFrom
+a2a [package a2a] const MetaHeaderMeta
+a2a [package a2a] const MetaPriority
+a2a [package a2a] const MetaReplyTo
+a2a [package a2a] const MetaSecurity
+a2a [package a2a] const MetaSubject
+a2a [package a2a] const MetaTimestamp
+a2a [package a2a] const MetaTo
+a2a [package a2a] const MetaTrace
+a2a [package a2a] const MetaType
+a2a [package a2a] const MetaVersion
+a2a [package a2a] const PathJSONRPC
+a2a [package a2a] const PathJSONRPCv0
+a2a [package a2a] const PathREST
+a2a [package a2a] const SpecVersion
+a2a [package a2a] const WellKnownPath
+a2a [package a2a] func (*AuctionTransport) AddClient(agentID string, c *Client)
+a2a [package a2a] func (*AuctionTransport) AddParticipant(ctx context.Context, agentID, baseURL string, opts ClientOptions) error
+a2a [package a2a] func (*AuctionTransport) Close() error
+a2a [package a2a] func (*AuctionTransport) KeepAlive(ctx context.Context, interval, timeout time.Duration, onResult func(agentID string, err error))
+a2a [package a2a] func (*AuctionTransport) NotifyAward(ctx context.Context, n *coordination.AwardNotice) error
+a2a [package a2a] func (*AuctionTransport) Participants() []string
+a2a [package a2a] func (*AuctionTransport) Ping(ctx context.Context, agentID string) error
+a2a [package a2a] func (*AuctionTransport) RequestBid(ctx context.Context, req *coordination.BidRequest) (*coordination.Proposal, error)
+a2a [package a2a] func (*AuctionTransport) Warm(ctx context.Context) map[string]error
+a2a [package a2a] func (*Client) CancelTask(ctx context.Context, id spec.TaskID) (*spec.Task, error)
+a2a [package a2a] func (*Client) Card() *spec.AgentCard
+a2a [package a2a] func (*Client) Close() error
+a2a [package a2a] func (*Client) GetTask(ctx context.Context, id spec.TaskID) (*spec.Task, error)
+a2a [package a2a] func (*Client) SDK() *a2aclient.Client
+a2a [package a2a] func (*Client) Send(ctx context.Context, m *spec.Message) (spec.SendMessageResult, error)
+a2a [package a2a] func (*Client) SendEnvelope(ctx context.Context, env *messaging.A2AEnvelope) (*messaging.A2AEnvelope, *spec.Task, error)
+a2a [package a2a] func (*Client) Stream(ctx context.Context, m *spec.Message) iter.Seq2[spec.Event, error]
+a2a [package a2a] func (*Directory) Alive(agentID string) bool
+a2a [package a2a] func (*Directory) Deregister(agentID string) error
+a2a [package a2a] func (*Directory) Discover(ctx context.Context, baseURL string) (*agent.AgentCard, error)
+a2a [package a2a] func (*Directory) Find(criteria map[string]interface{}) ([]*agent.AgentCard, error)
+a2a [package a2a] func (*Directory) Get(agentID string) (*agent.AgentCard, error)
+a2a [package a2a] func (*Directory) Health() error
+a2a [package a2a] func (*Directory) Heartbeat(agentID string) error
+a2a [package a2a] func (*Directory) HeartbeatAt(agentID string, at time.Time) error
+a2a [package a2a] func (*Directory) HeartbeatTTL() time.Duration
+a2a [package a2a] func (*Directory) LastSeen(agentID string) (time.Time, bool)
+a2a [package a2a] func (*Directory) Register(card *agent.AgentCard) error
+a2a [package a2a] func (*Directory) SetHeartbeatTTL(ttl time.Duration)
+a2a [package a2a] func (*Directory) SpecCard(agentID string) (*spec.AgentCard, bool)
+a2a [package a2a] func (*Directory) Update(card *agent.AgentCard) error
+a2a [package a2a] func (*Directory) Watch() (<-chan agent.RegistryChange, error)
+a2a [package a2a] func (*Server) Abort()
+a2a [package a2a] func (*Server) AgentCard() *agent.AgentCard
+a2a [package a2a] func (*Server) Card() *spec.AgentCard
+a2a [package a2a] func (*Server) Close() error
+a2a [package a2a] func (*hitlExecutor) Cancel(ctx context.Context, ec *a2asrv.ExecutorContext) iter.Seq2[spec.Event, error]
+a2a [package a2a] func (*hitlExecutor) Execute(ctx context.Context, ec *a2asrv.ExecutorContext) iter.Seq2[spec.Event, error]
+a2a [package a2a] func Dial(ctx context.Context, baseURL string, opts ClientOptions) (*Client, error)
+a2a [package a2a] func EnvelopeToMessage(env *messaging.A2AEnvelope) (*spec.Message, error)
+a2a [package a2a] func FromSpecCard(sc *spec.AgentCard) (*agent.AgentCard, error)
+a2a [package a2a] func JSONValue(v any) any
+a2a [package a2a] func MessageToEnvelope(m *spec.Message) (*messaging.A2AEnvelope, error)
+a2a [package a2a] func NewAuctionTransport() *AuctionTransport
+a2a [package a2a] func NewBidderExecutor(h coordination.BidHandler) a2asrv.AgentExecutor
+a2a [package a2a] func NewClientFromCard(ctx context.Context, card *spec.AgentCard, opts ClientOptions) (*Client, error)
+a2a [package a2a] func NewDirectory(httpClient *http.Client) *Directory
+a2a [package a2a] func NewEnvelopeExecutor(h EnvelopeHandler) a2asrv.AgentExecutor
+a2a [package a2a] func NewHITLExecutor(cfg HITLConfig) a2asrv.AgentExecutor
+a2a [package a2a] func NewParticipantExecutor(h coordination.BidHandler, award coordination.AwardHandler) a2asrv.AgentExecutor
+a2a [package a2a] func NewRegistryExecutor(d *Directory) a2asrv.AgentExecutor
+a2a [package a2a] func NewServer(cfg ServerConfig) (*Server, error)
+a2a [package a2a] func SendHeartbeat(ctx context.Context, registry *Client, agentID string) error
+a2a [package a2a] func StartHeartbeat(ctx context.Context, registry *Client, agentID string, interval time.Duration)
+a2a [package a2a] func TaskStateFromApproval(s orchestration.ApprovalStatus) spec.TaskState
+a2a [package a2a] func TaskStateFromExecution(s orchestration.ExecutionStatus) spec.TaskState
+a2a [package a2a] func ToSpecCard(c *agent.AgentCard) (*spec.AgentCard, error)
+a2a [package a2a] type ApprovalRequestData struct
+a2a [package a2a] type ApprovalRequestData struct field Approvers []string
+a2a [package a2a] type ApprovalRequestData struct field RequestID string
+a2a [package a2a] type ApprovalRequestData struct field Required int
+a2a [package a2a] type ApprovalRequestData struct field Title string
+a2a [package a2a] type AuctionTransport struct
+a2a [package a2a] type AuctionTransport struct field RetryOnConnError bool
+a2a [package a2a] type Client struct
+a2a [package a2a] type ClientOptions struct
+a2a [package a2a] type ClientOptions struct field Dialer func(ctx context.Context, network, addr string) (net.Conn, error)
+a2a [package a2a] type ClientOptions struct field GRPCDialOptions []grpc.DialOption
+a2a [package a2a] type ClientOptions struct field HTTPClient *http.Client
+a2a [package a2a] type ClientOptions struct field Prefer spec.TransportProtocol
+a2a [package a2a] type ClientOptions struct field TLS *tls.Config
+a2a [package a2a] type Decision struct
+a2a [package a2a] type Decision struct field ApproverID string
+a2a [package a2a] type Decision struct field Comments string
+a2a [package a2a] type Decision struct field Decision string
+a2a [package a2a] type Directory struct
+a2a [package a2a] type EnvelopeHandler func(ctx context.Context, in *messaging.A2AEnvelope) (*messaging.A2AEnvelope, error)
+a2a [package a2a] type HITLConfig struct
+a2a [package a2a] type HITLConfig struct field Approvers []string
+a2a [package a2a] type HITLConfig struct field HITL *orchestration.HumanInTheLoop
+a2a [package a2a] type HITLConfig struct field Required int
+a2a [package a2a] type HITLConfig struct field Title func(env *messaging.A2AEnvelope) string
+a2a [package a2a] type Server struct
+a2a [package a2a] type Server struct field BaseURL string
+a2a [package a2a] type Server struct field GRPCAddr string
+a2a [package a2a] type ServerConfig struct
+a2a [package a2a] type ServerConfig struct field Addr string
+a2a [package a2a] type ServerConfig struct field Card *agent.AgentCard
+a2a [package a2a] type ServerConfig struct field Executor a2asrv.AgentExecutor
+a2a [package a2a] type ServerConfig struct field GRPCAddr string
+a2a [package a2a] type ServerConfig struct field HandlerOptions []a2asrv.RequestHandlerOption
+a2a [package a2a] type ServerConfig struct field TLS *tls.Config
+agent [package agent] func (*A2AError) Error() string
+agent [package agent] func (*AgentCard) FindCapability(idOrName string) *A2ACapability
+agent [package agent] func (*AgentCard) FindService(idOrName string) *A2AService
+agent [package agent] func (*AgentCard) HasCapability(capabilityID string) bool
+agent [package agent] func (*AgentCard) MatchesCriteria(criteria map[string]interface{}) bool
+agent [package agent] func (*AgentCard) ToJSON() ([]byte, error)
+agent [package agent] func (*AgentCard) Validate() error
+agent [package agent] func (*BaseAgent) Capabilities() []Capability
+agent [package agent] func (*BaseAgent) GetState(ctx context.Context) (State, error)
+agent [package agent] func (*BaseAgent) HandleMessage(ctx context.Context, msg *Message) error
+agent [package agent] func (*BaseAgent) Health(ctx context.Context) (*HealthStatus, error)
+agent [package agent] func (*BaseAgent) ID() string
+agent [package agent] func (*BaseAgent) InboxTopic() string
+agent [package agent] func (*BaseAgent) Initialize(ctx context.Context) error
+agent [package agent] func (*BaseAgent) Send(ctx context.Context, topic string, msg *Message) error
+agent [package agent] func (*BaseAgent) SetState(ctx context.Context, state State) error
+agent [package agent] func (*BaseAgent) Start(ctx context.Context) error
+agent [package agent] func (*BaseAgent) Stop(ctx context.Context) error
+agent [package agent] func (*BaseAgent) Type() string
+agent [package agent] func FromJSON(data []byte) (*AgentCard, error)
+agent [package agent] func NewBaseAgent(config AgentConfig) (*BaseAgent, error)
+agent [package agent] func NewBaseAgentWithOptions(config AgentConfig, opts ...Option) (*BaseAgent, error)
+agent [package agent] func WithCapabilities(caps ...Capability) Option
+agent [package agent] func WithLogger(l Logger) Option
+agent [package agent] func WithMessageBus(bus MessageBus) Option
+agent [package agent] func WithMessageHandler(h MessageHandlerFunc) Option
+agent [package agent] func WithMetrics(m MetricsCollector) Option
+agent [package agent] func WithStateManager(sm StateManager) Option
+agent [package agent] type A2ACapability struct
+agent [package agent] type A2ACapability struct field Category string
+agent [package agent] type A2ACapability struct field Concurrency int
+agent [package agent] type A2ACapability struct field Cost float64
+agent [package agent] type A2ACapability struct field Dependencies []string
+agent [package agent] type A2ACapability struct field Description string
+agent [package agent] type A2ACapability struct field ID string
+agent [package agent] type A2ACapability struct field InputSchema json.RawMessage
+agent [package agent] type A2ACapability struct field Latency A2ALatency
+agent [package agent] type A2ACapability struct field Name string
+agent [package agent] type A2ACapability struct field OutputSchema json.RawMessage
+agent [package agent] type A2ACapability struct field Tags []string
+agent [package agent] type A2AConstraints struct
+agent [package agent] type A2AConstraints struct field AllowedOrigins []string
+agent [package agent] type A2AConstraints struct field CPULimit float64
+agent [package agent] type A2AConstraints struct field MaxConcurrentRequests int
+agent [package agent] type A2AConstraints struct field MaxQueueSize int
+agent [package agent] type A2AConstraints struct field MemoryLimit int64
+agent [package agent] type A2AConstraints struct field RateLimit A2ARateLimit
+agent [package agent] type A2AConstraints struct field RequestTimeout time.Duration
+agent [package agent] type A2AEndpoint struct
+agent [package agent] type A2AEndpoint struct field Address string
+agent [package agent] type A2AEndpoint struct field Path string
+agent [package agent] type A2AEndpoint struct field Port int
+agent [package agent] type A2AEndpoint struct field Priority int
+agent [package agent] type A2AEndpoint struct field Protocol string
+agent [package agent] type A2AEndpoint struct field Secure bool
+agent [package agent] type A2AError struct
+agent [package agent] type A2AError struct field Code string
+agent [package agent] type A2AError struct field Details map[string]interface{}
+agent [package agent] type A2AError struct field Message string
+agent [package agent] type A2ALatency struct
+agent [package agent] type A2ALatency struct field Average time.Duration
+agent [package agent] type A2ALatency struct field Max time.Duration
+agent [package agent] type A2ALatency struct field Min time.Duration
+agent [package agent] type A2ALatency struct field P50 time.Duration
+agent [package agent] type A2ALatency struct field P95 time.Duration
+agent [package agent] type A2ALatency struct field P99 time.Duration
+agent [package agent] type A2AParameter struct
+agent [package agent] type A2AParameter struct field Constraints interface{}
+agent [package agent] type A2AParameter struct field Default interface{}
+agent [package agent] type A2AParameter struct field Description string
+agent [package agent] type A2AParameter struct field Name string
+agent [package agent] type A2AParameter struct field Required bool
+agent [package agent] type A2AParameter struct field Schema json.RawMessage
+agent [package agent] type A2AParameter struct field Type string
+agent [package agent] type A2ARateLimit struct
+agent [package agent] type A2ARateLimit struct field Burst int
+agent [package agent] type A2ARateLimit struct field Requests int
+agent [package agent] type A2ARateLimit struct field Window time.Duration
+agent [package agent] type A2ARegistry interface method Deregister(agentID string) error
+agent [package agent] type A2ARegistry interface method Find(criteria map[string]interface{}) ([]*AgentCard, error)
+agent [package agent] type A2ARegistry interface method Get(agentID string) (*AgentCard, error)
+agent [package agent] type A2ARegistry interface method Health() error
+agent [package agent] type A2ARegistry interface method Register(card *AgentCard) error
+agent [package agent] type A2ARegistry interface method Update(card *AgentCard) error
+agent [package agent] type A2ARegistry interface method Watch() (<-chan RegistryChange, error)
+agent [package agent] type A2AReturn struct
+agent [package agent] type A2AReturn struct field Description string
+agent [package agent] type A2AReturn struct field Name string
+agent [package agent] type A2AReturn struct field Schema json.RawMessage
+agent [package agent] type A2AReturn struct field Type string
+agent [package agent] type A2AService struct
+agent [package agent] type A2AService struct field Authentication []string
+agent [package agent] type A2AService struct field Description string
+agent [package agent] type A2AService struct field ID string
+agent [package agent] type A2AService struct field Method string
+agent [package agent] type A2AService struct field Name string
+agent [package agent] type A2AService struct field Parameters []A2AParameter
+agent [package agent] type A2AService struct field Path string
+agent [package agent] type A2AService struct field RateLimit A2ARateLimit
+agent [package agent] type A2AService struct field RequestFormat string
+agent [package agent] type A2AService struct field ResponseFormat string
+agent [package agent] type A2AService struct field Returns []A2AReturn
+agent [package agent] type A2AStatus struct
+agent [package agent] type A2AStatus struct field ActiveTasks int
+agent [package agent] type A2AStatus struct field Health string
+agent [package agent] type A2AStatus struct field LastActive time.Time
+agent [package agent] type A2AStatus struct field LoadAverage float64
+agent [package agent] type A2AStatus struct field Message string
+agent [package agent] type A2AStatus struct field QueuedTasks int
+agent [package agent] type A2AStatus struct field State string
+agent [package agent] type A2AStatus struct field Uptime time.Duration
+agent [package agent] type A2ATrust struct
+agent [package agent] type A2ATrust struct field Certificate string
+agent [package agent] type A2ATrust struct field ExpiresAt time.Time
+agent [package agent] type A2ATrust struct field Issuer string
+agent [package agent] type A2ATrust struct field PublicKey string
+agent [package agent] type A2ATrust struct field Revoked bool
+agent [package agent] type A2ATrust struct field Signature string
+agent [package agent] type A2ATrust struct field TrustScore float64
+agent [package agent] type Agent interface method Capabilities() []Capability
+agent [package agent] type Agent interface method GetState(ctx context.Context) (State, error)
+agent [package agent] type Agent interface method HandleMessage(ctx context.Context, msg *Message) error
+agent [package agent] type Agent interface method Health(ctx context.Context) (*HealthStatus, error)
+agent [package agent] type Agent interface method ID() string
+agent [package agent] type Agent interface method Initialize(ctx context.Context) error
+agent [package agent] type Agent interface method SetState(ctx context.Context, state State) error
+agent [package agent] type Agent interface method Start(ctx context.Context) error
+agent [package agent] type Agent interface method Stop(ctx context.Context) error
+agent [package agent] type Agent interface method Type() string
+agent [package agent] type AgentCard struct
+agent [package agent] type AgentCard struct field Capabilities []A2ACapability
+agent [package agent] type AgentCard struct field Constraints A2AConstraints
+agent [package agent] type AgentCard struct field CreatedAt time.Time
+agent [package agent] type AgentCard struct field Description string
+agent [package agent] type AgentCard struct field Endpoints []A2AEndpoint
+agent [package agent] type AgentCard struct field ID string
+agent [package agent] type AgentCard struct field Metadata map[string]interface{}
+agent [package agent] type AgentCard struct field Name string
+agent [package agent] type AgentCard struct field Protocols []string
+agent [package agent] type AgentCard struct field Services []A2AService
+agent [package agent] type AgentCard struct field Status A2AStatus
+agent [package agent] type AgentCard struct field Trust A2ATrust
+agent [package agent] type AgentCard struct field Type string
+agent [package agent] type AgentCard struct field UpdatedAt time.Time
+agent [package agent] type AgentCard struct field Version string
+agent [package agent] type AgentConfig struct
+agent [package agent] type AgentConfig struct field ID string
+agent [package agent] type AgentConfig struct field InitTimeout time.Duration
+agent [package agent] type AgentConfig struct field MessageBusConfig map[string]interface{}
+agent [package agent] type AgentConfig struct field Properties map[string]interface{}
+agent [package agent] type AgentConfig struct field StartTimeout time.Duration
+agent [package agent] type AgentConfig struct field StateManagerConfig map[string]interface{}
+agent [package agent] type AgentConfig struct field StopTimeout time.Duration
+agent [package agent] type AgentConfig struct field Type string
+agent [package agent] type AgentFactory interface method Create(ctx context.Context, config AgentConfig) (Agent, error)
+agent [package agent] type AgentFactory interface method SupportedTypes() []string
+agent [package agent] type BaseAgent struct
+agent [package agent] type Capability struct
+agent [package agent] type Capability struct field Cost float64
+agent [package agent] type Capability struct field Description string
+agent [package agent] type Capability struct field InputSchema string
+agent [package agent] type Capability struct field MaxConcurrency int
+agent [package agent] type Capability struct field Name string
+agent [package agent] type Capability struct field OutputSchema string
+agent [package agent] type Capability struct field Requirements map[string]string
+agent [package agent] type Criteria struct
+agent [package agent] type Criteria struct field Capabilities []string
+agent [package agent] type Criteria struct field Status string
+agent [package agent] type Criteria struct field Tags map[string]string
+agent [package agent] type Criteria struct field Type string
+agent [package agent] type HealthIssue struct
+agent [package agent] type HealthIssue struct field Component string
+agent [package agent] type HealthIssue struct field DetectedAt time.Time
+agent [package agent] type HealthIssue struct field Message string
+agent [package agent] type HealthIssue struct field Severity string
+agent [package agent] type HealthStatus struct
+agent [package agent] type HealthStatus struct field Details map[string]interface{}
+agent [package agent] type HealthStatus struct field Healthy bool
+agent [package agent] type HealthStatus struct field Issues []HealthIssue
+agent [package agent] type HealthStatus struct field LastCheck time.Time
+agent [package agent] type HealthStatus struct field Status string
+agent [package agent] type Logger interface method Debug(msg string, args ...interface{})
+agent [package agent] type Logger interface method Error(msg string, args ...interface{})
+agent [package agent] type Logger interface method Info(msg string, args ...interface{})
+agent [package agent] type Logger interface method Warn(msg string, args ...interface{})
+agent [package agent] type Message struct
+agent [package agent] type Message struct field CorrelationID string
+agent [package agent] type Message struct field From string
+agent [package agent] type Message struct field ID string
+agent [package agent] type Message struct field Metadata map[string]string
+agent [package agent] type Message struct field Payload []byte
+agent [package agent] type Message struct field Priority int
+agent [package agent] type Message struct field TTL time.Duration
+agent [package agent] type Message struct field Timestamp time.Time
+agent [package agent] type Message struct field To []string
+agent [package agent] type Message struct field Type string
+agent [package agent] type MessageBus interface method Publish(ctx context.Context, topic string, msg *Message) error
+agent [package agent] type MessageBus interface method Subscribe(ctx context.Context, topic string) (<-chan *Message, error)
+agent [package agent] type MessageHandlerFunc func(ctx context.Context, msg *Message) error
+agent [package agent] type MetricsCollector interface method IncCounter(name string, labels map[string]string)
+agent [package agent] type MetricsCollector interface method ObserveHistogram(name string, value float64, labels map[string]string)
+agent [package agent] type Option func(*BaseAgent)
+agent [package agent] type Registry interface method Deregister(ctx context.Context, agentID string) error
+agent [package agent] type Registry interface method Find(ctx context.Context, criteria Criteria) ([]Agent, error)
+agent [package agent] type Registry interface method Get(ctx context.Context, agentID string) (Agent, error)
+agent [package agent] type Registry interface method Register(ctx context.Context, agent Agent) error
+agent [package agent] type Registry interface method Watch(ctx context.Context) (<-chan RegistryEvent, error)
+agent [package agent] type RegistryChange struct
+agent [package agent] type RegistryChange struct field AgentCard *AgentCard
+agent [package agent] type RegistryChange struct field Timestamp time.Time
+agent [package agent] type RegistryChange struct field Type string
+agent [package agent] type RegistryEvent struct
+agent [package agent] type RegistryEvent struct field Agent Agent
+agent [package agent] type RegistryEvent struct field AgentID string
+agent [package agent] type RegistryEvent struct field Timestamp time.Time
+agent [package agent] type RegistryEvent struct field Type string
+agent [package agent] type State interface method LastUpdated() time.Time
+agent [package agent] type State interface method Restore(data []byte) error
+agent [package agent] type State interface method Snapshot() ([]byte, error)
+agent [package agent] type State interface method Version() string
+agent [package agent] type StateManager interface method Load(ctx context.Context, key string) (State, error)
+agent [package agent] type StateManager interface method Save(ctx context.Context, key string, state State) error
+coordination [package coordination] const AuctionAwarded
+coordination [package coordination] const AuctionCancelled
+coordination [package coordination] const AuctionCollected
+coordination [package coordination] const AuctionExpired
+coordination [package coordination] const AuctionNoWinner
+coordination [package coordination] const AuctionOpen
+coordination [package coordination] const AuctionUnconfirmed
+coordination [package coordination] const DefaultAckTimeout
+coordination [package coordination] const DefaultBidTimeout
+coordination [package coordination] const DefaultFullCycleTimeout
+coordination [package coordination] const DefaultRetainClosed
+coordination [package coordination] const DefaultTenderTimeout
+coordination [package coordination] const FallbackNextBest
+coordination [package coordination] const FallbackNoWinner
+coordination [package coordination] func (*AuctionBasedMechanism) AllocateTasks(ctx context.Context, tasks []*Task, agents []AgentDescriptor) (*AllocationPlan, error)
+coordination [package coordination] func (*AuctionBasedMechanism) Coordinate(ctx context.Context, task *Task) (*CoordinationResult, error)
+coordination [package coordination] func (*AuctionBasedMechanism) Initialize(ctx context.Context, config MechanismConfig) error
+coordination [package coordination] func (*AuctionBasedMechanism) Metrics(ctx context.Context) (*MechanismMetrics, error)
+coordination [package coordination] func (*AuctionBasedMechanism) Negotiate(ctx context.Context, proposal *Proposal) (*Agreement, error)
+coordination [package coordination] func (*AuctionBasedMechanism) ResolveConflict(ctx context.Context, conflict *Conflict) (*Resolution, error)
+coordination [package coordination] func (*AuctionBasedMechanism) SetLiveness(alive func(agentID string) bool)
+coordination [package coordination] func (*AuctionBasedMechanism) SetParticipants(participants []AgentDescriptor)
+coordination [package coordination] func (*AuctionBasedMechanism) Type() string
+coordination [package coordination] func (*BidderServer) Register(agentID string, h BidHandler)
+coordination [package coordination] func (*BidderServer) Serve(lis net.Listener) error
+coordination [package coordination] func (*BidderServer) Stop()
+coordination [package coordination] func (*GRPCTransport) AddParticipant(agentID, addr string, opts ...grpc.DialOption) error
+coordination [package coordination] func (*GRPCTransport) Close() error
+coordination [package coordination] func (*GRPCTransport) RequestBid(ctx context.Context, req *BidRequest) (*Proposal, error)
+coordination [package coordination] func (*InProcTransport) NotifyAward(ctx context.Context, n *AwardNotice) error
+coordination [package coordination] func (*InProcTransport) Register(agentID string, h BidHandler)
+coordination [package coordination] func (*InProcTransport) RegisterAward(agentID string, h AwardHandler)
+coordination [package coordination] func (*InProcTransport) RequestBid(ctx context.Context, req *BidRequest) (*Proposal, error)
+coordination [package coordination] func (*InProcTransport) Unregister(agentID string)
+coordination [package coordination] func (*SealedBidAuctioneer) AbandonAward(auctionID string) error
+coordination [package coordination] func (*SealedBidAuctioneer) AwardContract(ctx context.Context, auctionID string, winner *Proposal) (*Agreement, error)
+coordination [package coordination] func (*SealedBidAuctioneer) CollectBids(ctx context.Context, auctionID string) ([]*Proposal, error)
+coordination [package coordination] func (*SealedBidAuctioneer) Config() AuctionConfig
+coordination [package coordination] func (*SealedBidAuctioneer) ConfirmAward(auctionID string) error
+coordination [package coordination] func (*SealedBidAuctioneer) EvaluateBids(ctx context.Context, bids []*Proposal) (*Proposal, error)
+coordination [package coordination] func (*SealedBidAuctioneer) Len() int
+coordination [package coordination] func (*SealedBidAuctioneer) NextBest(auctionID string) (*Proposal, error)
+coordination [package coordination] func (*SealedBidAuctioneer) ReassignAward(ctx context.Context, auctionID string, next *Proposal) (*Agreement, error)
+coordination [package coordination] func (*SealedBidAuctioneer) Report(auctionID string) (*AuctionReport, error)
+coordination [package coordination] func (*SealedBidAuctioneer) SetConfig(cfg AuctionConfig)
+coordination [package coordination] func (*SealedBidAuctioneer) StartAuction(ctx context.Context, task *Task, agents []AgentDescriptor) (string, error)
+coordination [package coordination] func (jsonCodec) Marshal(v interface{}) ([]byte, error)
+coordination [package coordination] func (jsonCodec) Name() string
+coordination [package coordination] func (jsonCodec) Unmarshal(data []byte, v interface{}) error
+coordination [package coordination] func CriterionByName(name string) (BidCriterion, error)
+coordination [package coordination] func MaxQuality(a, b *Proposal) bool
+coordination [package coordination] func MinAmount(a, b *Proposal) bool
+coordination [package coordination] func MinDuration(a, b *Proposal) bool
+coordination [package coordination] func NewAuctionBasedMechanism(auctioneer Auctioneer, participants ...AgentDescriptor) *AuctionBasedMechanism
+coordination [package coordination] func NewBidderServer(opts ...grpc.ServerOption) *BidderServer
+coordination [package coordination] func NewGRPCTransport() *GRPCTransport
+coordination [package coordination] func NewInProcTransport() *InProcTransport
+coordination [package coordination] func NewSealedBidAuctioneer(transport BidTransport, cfg AuctionConfig) *SealedBidAuctioneer
+coordination [package coordination] func Percentile(sorted []time.Duration, q float64) time.Duration
+coordination [package coordination] type AgentDescriptor struct
+coordination [package coordination] type AgentDescriptor struct field AvailableResources ResourceRequirements
+coordination [package coordination] type AgentDescriptor struct field Capabilities []string
+coordination [package coordination] type AgentDescriptor struct field Cost float64
+coordination [package coordination] type AgentDescriptor struct field CurrentLoad int
+coordination [package coordination] type AgentDescriptor struct field ID string
+coordination [package coordination] type AgentDescriptor struct field Location string
+coordination [package coordination] type AgentDescriptor struct field MaxLoad int
+coordination [package coordination] type AgentDescriptor struct field Quality float64
+coordination [package coordination] type AgentDescriptor struct field Reliability float64
+coordination [package coordination] type AgentDescriptor struct field Status string
+coordination [package coordination] type AgentDescriptor struct field Type string
+coordination [package coordination] type Agreement struct
+coordination [package coordination] type Agreement struct field Deadline time.Time
+coordination [package coordination] type Agreement struct field ID string
+coordination [package coordination] type Agreement struct field Participants []string
+coordination [package coordination] type Agreement struct field SignedAt time.Time
+coordination [package coordination] type Agreement struct field StartTime time.Time
+coordination [package coordination] type Agreement struct field Status string
+coordination [package coordination] type Agreement struct field TaskID string
+coordination [package coordination] type Agreement struct field Terms map[string]interface{}
+coordination [package coordination] type Agreement struct field WinningBid *Bid
+coordination [package coordination] type AllocationPlan struct
+coordination [package coordination] type AllocationPlan struct field Allocations map[string]string
+coordination [package coordination] type AllocationPlan struct field ExpectedQuality float64
+coordination [package coordination] type AllocationPlan struct field LoadBalancing map[string]int
+coordination [package coordination] type AllocationPlan struct field Metrics PlanMetrics
+coordination [package coordination] type AllocationPlan struct field Schedule map[string]time.Time
+coordination [package coordination] type AllocationPlan struct field TotalCost float64
+coordination [package coordination] type AuctionBasedMechanism struct
+coordination [package coordination] type AuctionConfig struct
+coordination [package coordination] type AuctionConfig struct field AckTimeout time.Duration
+coordination [package coordination] type AuctionConfig struct field AwardFallback string
+coordination [package coordination] type AuctionConfig struct field BidTimeout time.Duration
+coordination [package coordination] type AuctionConfig struct field Criterion BidCriterion
+coordination [package coordination] type AuctionConfig struct field FullCycleTimeout time.Duration
+coordination [package coordination] type AuctionConfig struct field OnAward func(*Agreement)
+coordination [package coordination] type AuctionConfig struct field RetainClosed time.Duration
+coordination [package coordination] type AuctionConfig struct field TenderTimeout time.Duration
+coordination [package coordination] type AuctionReport struct
+coordination [package coordination] type AuctionReport struct field AckedAt time.Time
+coordination [package coordination] type AuctionReport struct field Agreement *Agreement
+coordination [package coordination] type AuctionReport struct field AuctionID string
+coordination [package coordination] type AuctionReport struct field Bids []string
+coordination [package coordination] type AuctionReport struct field ClosedAt time.Time
+coordination [package coordination] type AuctionReport struct field CollectedAt time.Time
+coordination [package coordination] type AuctionReport struct field Declined []string
+coordination [package coordination] type AuctionReport struct field EmptyBids []string
+coordination [package coordination] type AuctionReport struct field Errors map[string]string
+coordination [package coordination] type AuctionReport struct field FirstAwardAt time.Time
+coordination [package coordination] type AuctionReport struct field Participants []string
+coordination [package coordination] type AuctionReport struct field Rejected []string
+coordination [package coordination] type AuctionReport struct field Silent []string
+coordination [package coordination] type AuctionReport struct field StartedAt time.Time
+coordination [package coordination] type AuctionReport struct field Status string
+coordination [package coordination] type AuctionReport struct field TaskID string
+coordination [package coordination] type AuctionReport struct field Winner string
+coordination [package coordination] type Auctioneer interface method AwardContract(ctx context.Context, auctionID string, winner *Proposal) (*Agreement, error)
+coordination [package coordination] type Auctioneer interface method CollectBids(ctx context.Context, auctionID string) ([]*Proposal, error)
+coordination [package coordination] type Auctioneer interface method EvaluateBids(ctx context.Context, bids []*Proposal) (*Proposal, error)
+coordination [package coordination] type Auctioneer interface method StartAuction(ctx context.Context, task *Task, agents []AgentDescriptor) (string, error)
+coordination [package coordination] type AwardHandler func(ctx context.Context, n *AwardNotice) error
+coordination [package coordination] type AwardNotice struct
+coordination [package coordination] type AwardNotice struct field AgentID string
+coordination [package coordination] type AwardNotice struct field Agreement *Agreement
+coordination [package coordination] type AwardNotice struct field AuctionID string
+coordination [package coordination] type AwardNotice struct field Deadline time.Time
+coordination [package coordination] type AwardNotice struct field Task *Task
+coordination [package coordination] type AwardNotice struct field TaskID string
+coordination [package coordination] type AwardNotifier interface method NotifyAward(ctx context.Context, n *AwardNotice) error
+coordination [package coordination] type Bid struct
+coordination [package coordination] type Bid struct field Amount float64
+coordination [package coordination] type Bid struct field Currency string
+coordination [package coordination] type Bid struct field Guarantees map[string]interface{}
+coordination [package coordination] type Bid struct field Resources ResourceRequirements
+coordination [package coordination] type BidCriterion func(a, b *Proposal) bool
+coordination [package coordination] type BidHandler func(ctx context.Context, req *BidRequest) (*Proposal, error)
+coordination [package coordination] type BidRequest struct
+coordination [package coordination] type BidRequest struct field AgentID string
+coordination [package coordination] type BidRequest struct field AuctionID string
+coordination [package coordination] type BidRequest struct field Deadline time.Time
+coordination [package coordination] type BidRequest struct field Task *Task
+coordination [package coordination] type BidTransport interface method RequestBid(ctx context.Context, req *BidRequest) (*Proposal, error)
+coordination [package coordination] type BidderServer struct
+coordination [package coordination] type Conflict struct
+coordination [package coordination] type Conflict struct field Agents []string
+coordination [package coordination] type Conflict struct field Description string
+coordination [package coordination] type Conflict struct field DetectedAt time.Time
+coordination [package coordination] type Conflict struct field ID string
+coordination [package coordination] type Conflict struct field Resources []string
+coordination [package coordination] type Conflict struct field Severity string
+coordination [package coordination] type Conflict struct field Type string
+coordination [package coordination] type ContractManager interface method Announce(ctx context.Context, task *Task) error
+coordination [package coordination] type ContractManager interface method CollectProposals(ctx context.Context, taskID string) ([]*Proposal, error)
+coordination [package coordination] type ContractManager interface method FormContract(ctx context.Context, taskID string, proposal *Proposal) (*Agreement, error)
+coordination [package coordination] type ContractManager interface method SelectContractor(ctx context.Context, proposals []*Proposal) (*Proposal, error)
+coordination [package coordination] type ContractNetMechanism struct
+coordination [package coordination] type CoordinationResult struct
+coordination [package coordination] type CoordinationResult struct field Agreements []*Agreement
+coordination [package coordination] type CoordinationResult struct field Assignments map[string][]string
+coordination [package coordination] type CoordinationResult struct field Message string
+coordination [package coordination] type CoordinationResult struct field Metrics ResultMetrics
+coordination [package coordination] type CoordinationResult struct field Status string
+coordination [package coordination] type CoordinationResult struct field TaskID string
+coordination [package coordination] type Decision struct
+coordination [package coordination] type Decision struct field Deadline time.Time
+coordination [package coordination] type Decision struct field Description string
+coordination [package coordination] type Decision struct field ID string
+coordination [package coordination] type Decision struct field Options []string
+coordination [package coordination] type GRPCTransport struct
+coordination [package coordination] type InProcTransport struct
+coordination [package coordination] type MarketBasedMechanism struct
+coordination [package coordination] type Mechanism interface method AllocateTasks(ctx context.Context, tasks []*Task, agents []AgentDescriptor) (*AllocationPlan, error)
+coordination [package coordination] type Mechanism interface method Coordinate(ctx context.Context, task *Task) (*CoordinationResult, error)
+coordination [package coordination] type Mechanism interface method Initialize(ctx context.Context, config MechanismConfig) error
+coordination [package coordination] type Mechanism interface method Metrics(ctx context.Context) (*MechanismMetrics, error)
+coordination [package coordination] type Mechanism interface method Negotiate(ctx context.Context, proposal *Proposal) (*Agreement, error)
+coordination [package coordination] type Mechanism interface method ResolveConflict(ctx context.Context, conflict *Conflict) (*Resolution, error)
+coordination [package coordination] type Mechanism interface method Type() string
+coordination [package coordination] type MechanismConfig struct
+coordination [package coordination] type MechanismConfig struct field Parameters map[string]interface{}
+coordination [package coordination] type MechanismConfig struct field Preferences OptimizationPreferences
+coordination [package coordination] type MechanismConfig struct field Strategy string
+coordination [package coordination] type MechanismConfig struct field Timeout time.Duration
+coordination [package coordination] type MechanismConfig struct field Type string
+coordination [package coordination] type MechanismMetrics struct
+coordination [package coordination] type MechanismMetrics struct field AverageCost float64
+coordination [package coordination] type MechanismMetrics struct field AverageLatency time.Duration
+coordination [package coordination] type MechanismMetrics struct field AverageQuality float64
+coordination [package coordination] type MechanismMetrics struct field ConflictsDetected int64
+coordination [package coordination] type MechanismMetrics struct field ConflictsResolved int64
+coordination [package coordination] type MechanismMetrics struct field FailedCoordinations int64
+coordination [package coordination] type MechanismMetrics struct field LastUpdated time.Time
+coordination [package coordination] type MechanismMetrics struct field P95Latency time.Duration
+coordination [package coordination] type MechanismMetrics struct field P99Latency time.Duration
+coordination [package coordination] type MechanismMetrics struct field SuccessfulCoordinations int64
+coordination [package coordination] type MechanismMetrics struct field TotalCoordinations int64
+coordination [package coordination] type OptimizationPreferences struct
+coordination [package coordination] type OptimizationPreferences struct field Constraints map[string]interface{}
+coordination [package coordination] type OptimizationPreferences struct field OptimizeFor string
+coordination [package coordination] type OptimizationPreferences struct field Weights map[string]float64
+coordination [package coordination] type PlanMetrics struct
+coordination [package coordination] type PlanMetrics struct field AverageLoad float64
+coordination [package coordination] type PlanMetrics struct field LoadVariance float64
+coordination [package coordination] type PlanMetrics struct field PlanningTime time.Duration
+coordination [package coordination] type PlanMetrics struct field TasksAllocated int
+coordination [package coordination] type PlanMetrics struct field TasksUnallocated int
+coordination [package coordination] type Proposal struct
+coordination [package coordination] type Proposal struct field AgentID string
+coordination [package coordination] type Proposal struct field Bid Bid
+coordination [package coordination] type Proposal struct field Conditions map[string]interface{}
+coordination [package coordination] type Proposal struct field Empty bool
+coordination [package coordination] type Proposal struct field EstimatedDuration time.Duration
+coordination [package coordination] type Proposal struct field ExpiresAt time.Time
+coordination [package coordination] type Proposal struct field ID string
+coordination [package coordination] type Proposal struct field QualityEstimate float64
+coordination [package coordination] type Proposal struct field TaskID string
+coordination [package coordination] type Proposal struct field Timestamp time.Time
+coordination [package coordination] type Resolution struct
+coordination [package coordination] type Resolution struct field Actions []ResolutionAction
+coordination [package coordination] type Resolution struct field ConflictID string
+coordination [package coordination] type Resolution struct field Cost float64
+coordination [package coordination] type Resolution struct field Outcome string
+coordination [package coordination] type Resolution struct field ResolvedAt time.Time
+coordination [package coordination] type Resolution struct field Strategy string
+coordination [package coordination] type ResolutionAction struct
+coordination [package coordination] type ResolutionAction struct field Agent string
+coordination [package coordination] type ResolutionAction struct field Description string
+coordination [package coordination] type ResolutionAction struct field Impact map[string]interface{}
+coordination [package coordination] type ResolutionAction struct field Type string
+coordination [package coordination] type ResourceRequirements struct
+coordination [package coordination] type ResourceRequirements struct field CPUCores float64
+coordination [package coordination] type ResourceRequirements struct field GPU bool
+coordination [package coordination] type ResourceRequirements struct field Memory int64
+coordination [package coordination] type ResourceRequirements struct field Network int64
+coordination [package coordination] type ResourceRequirements struct field Storage int64
+coordination [package coordination] type ResultMetrics struct
+coordination [package coordination] type ResultMetrics struct field AgreementsFormed int
+coordination [package coordination] type ResultMetrics struct field AverageQuality float64
+coordination [package coordination] type ResultMetrics struct field Duration time.Duration
+coordination [package coordination] type ResultMetrics struct field ProposalsReceived int
+coordination [package coordination] type ResultMetrics struct field TotalCost float64
+coordination [package coordination] type ResultMetrics struct field UtilizationRate float64
+coordination [package coordination] type SealedBidAuctioneer struct
+coordination [package coordination] type Task struct
+coordination [package coordination] type Task struct field Deadline time.Time
+coordination [package coordination] type Task struct field Dependencies []string
+coordination [package coordination] type Task struct field Description string
+coordination [package coordination] type Task struct field ID string
+coordination [package coordination] type Task struct field Metadata map[string]interface{}
+coordination [package coordination] type Task struct field Payload interface{}
+coordination [package coordination] type Task struct field Priority int
+coordination [package coordination] type Task struct field Requirements TaskRequirements
+coordination [package coordination] type Task struct field Type string
+coordination [package coordination] type TaskRequirements struct
+coordination [package coordination] type TaskRequirements struct field Capabilities []string
+coordination [package coordination] type TaskRequirements struct field Constraints map[string]interface{}
+coordination [package coordination] type TaskRequirements struct field MaxCost float64
+coordination [package coordination] type TaskRequirements struct field MinQuality float64
+coordination [package coordination] type TaskRequirements struct field MinResources ResourceRequirements
+coordination [package coordination] type Vote struct
+coordination [package coordination] type Vote struct field AgentID string
+coordination [package coordination] type Vote struct field DecisionID string
+coordination [package coordination] type Vote struct field Option string
+coordination [package coordination] type Vote struct field Timestamp time.Time
+coordination [package coordination] type Vote struct field Weight float64
+coordination [package coordination] type VotingBasedMechanism struct
+coordination [package coordination] type VotingProtocol interface method CollectVotes(ctx context.Context, decisionID string) ([]*Vote, error)
+coordination [package coordination] type VotingProtocol interface method ProposeDecision(ctx context.Context, decision *Decision) error
+coordination [package coordination] type VotingProtocol interface method TallyVotes(ctx context.Context, votes []*Vote) (*VotingResult, error)
+coordination [package coordination] type VotingResult struct
+coordination [package coordination] type VotingResult struct field DecisionID string
+coordination [package coordination] type VotingResult struct field Timestamp time.Time
+coordination [package coordination] type VotingResult struct field TotalVotes int
+coordination [package coordination] type VotingResult struct field Votes map[string]int
+coordination [package coordination] type VotingResult struct field Winner string
+coordination [package coordination] var ErrAlreadyAwarded
+coordination [package coordination] var ErrAlreadyConfirmed
+coordination [package coordination] var ErrAuctionClosed
+coordination [package coordination] var ErrAwardDeclined
+coordination [package coordination] var ErrAwardNotAcked
+coordination [package coordination] var ErrBidsNotCollected
+coordination [package coordination] var ErrInvalidWinner
+coordination [package coordination] var ErrNoBids
+coordination [package coordination] var ErrNoParticipants
+coordination [package coordination] var ErrNotAwarded
+coordination [package coordination] var ErrNotSupported
+coordination [package coordination] var ErrTenderDeadline
+coordination [package coordination] var ErrUnknownAuction
+coordination [package coordination] var ErrUnknownParticipant
+coordination/bench [package main] var PrefetchInterval
+e2e [package e2e] func (lockedWriter) Write(p []byte) (int, error)
+e2e [package e2e] func Run(ctx context.Context, cfg Config) (*Report, error)
+e2e [package e2e] type Config struct
+e2e [package e2e] type Config struct field KafkaBrokers []string
+e2e [package e2e] type Config struct field MongoURI string
+e2e [package e2e] type Config struct field Neo4jPassword string
+e2e [package e2e] type Config struct field Neo4jURI string
+e2e [package e2e] type Config struct field Neo4jUser string
+e2e [package e2e] type Config struct field PostgresDSN string
+e2e [package e2e] type Config struct field RedisAddr string
+e2e [package e2e] type Report struct
+e2e [package e2e] type Report struct field Bids []string
+e2e [package e2e] type Report struct field DiscoveredAgents []string
+e2e [package e2e] type Report struct field Document map[string]any
+e2e [package e2e] type Report struct field DocumentBackend string
+e2e [package e2e] type Report struct field GraphBackend string
+e2e [package e2e] type Report struct field GraphRelation string
+e2e [package e2e] type Report struct field HITLStates []string
+e2e [package e2e] type Report struct field InferenceCalls int64
+e2e [package e2e] type Report struct field KafkaEvents []string
+e2e [package e2e] type Report struct field MCPCalls map[string]int64
+e2e [package e2e] type Report struct field Metrics map[string]string
+e2e [package e2e] type Report struct field PolicyAllowed bool
+e2e [package e2e] type Report struct field Spans []string
+e2e [package e2e] type Report struct field StateCache map[string]any
+e2e [package e2e] type Report struct field StatePrimary map[string]any
+e2e [package e2e] type Report struct field TenderMs float64
+e2e [package e2e] type Report struct field TotalMs float64
+e2e [package e2e] type Report struct field Winner string
+e2e [package e2e] type Report struct field WinningAmount float64
+example [package example] func (*DemoApplication) Run(ctx context.Context, query string) error
+example [package example] func (*DemoApplication) Shutdown(ctx context.Context) error
+example [package example] func Main()
+example [package example] func NewDemoApplication() (*DemoApplication, error)
+example [package example] type AnalysisAgent struct
+example [package example] type AnalysisAgent struct embedded *agent.BaseAgent
+example [package example] type CoordinatorAgent struct
+example [package example] type CoordinatorAgent struct embedded *agent.BaseAgent
+example [package example] type DemoApplication struct
+example [package example] type ReportAgent struct
+example [package example] type ReportAgent struct embedded *agent.BaseAgent
+example [package example] type ResearchAgent struct
+example [package example] type ResearchAgent struct embedded *agent.BaseAgent
+inference [package inference] func (*MockServer) SetDelay(d time.Duration)
+inference [package inference] func (*MockServer) SetStatus(code int)
+inference [package inference] func (*OpenAI) Complete(ctx context.Context, req *Request) (*Response, error)
+inference [package inference] func (*OpenAI) Embed(ctx context.Context, req *EmbedRequest) (*EmbedResponse, error)
+inference [package inference] func (*OpenAI) Models(ctx context.Context) ([]string, error)
+inference [package inference] func FromEnv() (Config, bool)
+inference [package inference] func NewMockServer() *MockServer
+inference [package inference] func NewOpenAI(cfg Config) *OpenAI
+inference [package inference] type Config struct
+inference [package inference] type Config struct field APIKey string
+inference [package inference] type Config struct field Backoff time.Duration
+inference [package inference] type Config struct field BaseURL string
+inference [package inference] type Config struct field Breaker *resilience.CircuitBreaker
+inference [package inference] type Config struct field HTTPClient *http.Client
+inference [package inference] type Config struct field Model string
+inference [package inference] type Config struct field Retries int
+inference [package inference] type Config struct field Timeout time.Duration
+inference [package inference] type EmbedRequest struct
+inference [package inference] type EmbedRequest struct field Input []string
+inference [package inference] type EmbedRequest struct field Model string
+inference [package inference] type EmbedResponse struct
+inference [package inference] type EmbedResponse struct field Model string
+inference [package inference] type EmbedResponse struct field Usage Usage
+inference [package inference] type EmbedResponse struct field Vectors [][]float64
+inference [package inference] type Engine interface method Complete(ctx context.Context, req *Request) (*Response, error)
+inference [package inference] type Engine interface method Embed(ctx context.Context, req *EmbedRequest) (*EmbedResponse, error)
+inference [package inference] type Engine interface method Models(ctx context.Context) ([]string, error)
+inference [package inference] type Message struct
+inference [package inference] type Message struct field Content string
+inference [package inference] type Message struct field Images []string
+inference [package inference] type Message struct field Role string
+inference [package inference] type MockServer struct
+inference [package inference] type MockServer struct embedded *httptest.Server
+inference [package inference] type MockServer struct field Calls atomic.Int64
+inference [package inference] type MockServer struct field Delay time.Duration
+inference [package inference] type MockServer struct field FailNext int32
+inference [package inference] type MockServer struct field LastAuth string
+inference [package inference] type MockServer struct field Status int
+inference [package inference] type OpenAI struct
+inference [package inference] type Request struct
+inference [package inference] type Request struct field JSON bool
+inference [package inference] type Request struct field MaxTokens int
+inference [package inference] type Request struct field Messages []Message
+inference [package inference] type Request struct field Model string
+inference [package inference] type Request struct field Temperature *float64
+inference [package inference] type Response struct
+inference [package inference] type Response struct field Attempts int
+inference [package inference] type Response struct field FinishReason string
+inference [package inference] type Response struct field Latency time.Duration
+inference [package inference] type Response struct field Model string
+inference [package inference] type Response struct field Text string
+inference [package inference] type Response struct field Usage Usage
+inference [package inference] type Usage struct
+inference [package inference] type Usage struct field CompletionTokens int
+inference [package inference] type Usage struct field PromptTokens int
+inference [package inference] type Usage struct field TotalTokens int
+inference [package inference] var ErrBadRequest
+inference [package inference] var ErrRateLimited
+inference [package inference] var ErrServer
+inference [package inference] var ErrUnauthorized
+internal/tlsutil [package tlsutil] func SelfSigned() (*Pair, error)
+internal/tlsutil [package tlsutil] type Pair struct
+internal/tlsutil [package tlsutil] type Pair struct field Client *tls.Config
+internal/tlsutil [package tlsutil] type Pair struct field Server *tls.Config
+mcp [package mcp] const IdempotencyMetaKey
+mcp [package mcp] const ToolAgentCard
+mcp [package mcp] const ToolBidEstimate
+mcp [package mcp] const ToolInference
+mcp [package mcp] const ToolRegistryFind
+mcp [package mcp] func (*Client) Call(ctx context.Context, tool string, args any, idemKey string, out any) (*sdk.CallToolResult, error)
+mcp [package mcp] func (*Client) Close() error
+mcp [package mcp] func (*Client) ListTools(ctx context.Context) ([]*sdk.Tool, error)
+mcp [package mcp] func (*Client) ProtocolVersion() string
+mcp [package mcp] func (*Prefetcher[T]) Close()
+mcp [package mcp] func (*Prefetcher[T]) Get() (T, time.Duration, error)
+mcp [package mcp] func (*Prefetcher[T]) Refresh()
+mcp [package mcp] func (*Prefetcher[T]) Wait(ctx context.Context) error
+mcp [package mcp] func (*Server) Executions(tool string) int64
+mcp [package mcp] func (*Server) Handler() http.Handler
+mcp [package mcp] func (*Server) SDK() *sdk.Server
+mcp [package mcp] func (*Server) StatefulHandler() http.Handler
+mcp [package mcp] func (*ToolError) Error() string
+mcp [package mcp] func Dial(ctx context.Context, endpoint string, hc *http.Client) (*Client, error)
+mcp [package mcp] func NewPrefetcher[T any](client *Client, tool string, args func() any, interval time.Duration) *Prefetcher[T]
+mcp [package mcp] func NewServer(cfg ServerConfig) *Server
+mcp [package mcp] type AgentInfo struct
+mcp [package mcp] type AgentInfo struct field Capabilities []string
+mcp [package mcp] type AgentInfo struct field ID string
+mcp [package mcp] type AgentInfo struct field Name string
+mcp [package mcp] type AgentInfo struct field Status string
+mcp [package mcp] type AgentInfo struct field Type string
+mcp [package mcp] type BidInput struct
+mcp [package mcp] type BidInput struct field AgentID string
+mcp [package mcp] type BidInput struct field BaseCost float64
+mcp [package mcp] type BidInput struct field Description string
+mcp [package mcp] type BidInput struct field Load int
+mcp [package mcp] type BidInput struct field TaskID string
+mcp [package mcp] type BidOutput struct
+mcp [package mcp] type BidOutput struct field Amount float64
+mcp [package mcp] type BidOutput struct field DurationMs int64
+mcp [package mcp] type BidOutput struct field Quality float64
+mcp [package mcp] type CardInput struct
+mcp [package mcp] type CardInput struct field ID string
+mcp [package mcp] type Client struct
+mcp [package mcp] type FindInput struct
+mcp [package mcp] type FindInput struct field Capabilities []string
+mcp [package mcp] type FindInput struct field Type string
+mcp [package mcp] type FindOutput struct
+mcp [package mcp] type FindOutput struct field Agents []AgentInfo
+mcp [package mcp] type InferInput struct
+mcp [package mcp] type InferInput struct field MaxTokens int
+mcp [package mcp] type InferInput struct field Model string
+mcp [package mcp] type InferInput struct field Prompt string
+mcp [package mcp] type InferOutput struct
+mcp [package mcp] type InferOutput struct field LatencyMs float64
+mcp [package mcp] type InferOutput struct field Model string
+mcp [package mcp] type InferOutput struct field Text string
+mcp [package mcp] type Prefetcher struct
+mcp [package mcp] type Prefetcher struct field Refreshs atomic.Int64
+mcp [package mcp] type Server struct
+mcp [package mcp] type Server struct field Calls sync.Map
+mcp [package mcp] type ServerConfig struct
+mcp [package mcp] type ServerConfig struct field IdempotencyTTL time.Duration
+mcp [package mcp] type ServerConfig struct field Inference inference.Engine
+mcp [package mcp] type ServerConfig struct field Registry agent.A2ARegistry
+mcp [package mcp] type ToolError struct
+mcp [package mcp] type ToolError struct field Text string
+messaging [package messaging] func (*A2AEnvelope) CreateReply(from A2AAgent, payload interface{}) (*A2AEnvelope, error)
+messaging [package messaging] func (*A2AEnvelope) IncrementHop(agentID string)
+messaging [package messaging] func (*A2AEnvelope) IsExpired() bool
+messaging [package messaging] func (*A2AEnvelope) IsReply() bool
+messaging [package messaging] func (*A2AEnvelope) ToJSON() ([]byte, error)
+messaging [package messaging] func (*A2AEnvelope) Validate() error
+messaging [package messaging] func (*A2AEnvelope) WithCorrelation(correlationID string) *A2AEnvelope
+messaging [package messaging] func (*A2AEnvelope) WithSecurity(security *A2ASecurity) *A2AEnvelope
+messaging [package messaging] func (*A2AEnvelope) WithTrace(traceID, spanID, parentSpanID string) *A2AEnvelope
+messaging [package messaging] func (*A2AProtocolError) Error() string
+messaging [package messaging] func (*EnvelopeBuilder) Build() (*A2AEnvelope, error)
+messaging [package messaging] func (*EnvelopeBuilder) Expiration(expiration time.Time) *EnvelopeBuilder
+messaging [package messaging] func (*EnvelopeBuilder) From(agent A2AAgent) *EnvelopeBuilder
+messaging [package messaging] func (*EnvelopeBuilder) Metadata(key string, value interface{}) *EnvelopeBuilder
+messaging [package messaging] func (*EnvelopeBuilder) Payload(payload interface{}) *EnvelopeBuilder
+messaging [package messaging] func (*EnvelopeBuilder) Priority(priority int) *EnvelopeBuilder
+messaging [package messaging] func (*EnvelopeBuilder) To(agents ...A2AAgent) *EnvelopeBuilder
+messaging [package messaging] func (*EnvelopeBuilder) Type(msgType string) *EnvelopeBuilder
+messaging [package messaging] func (*KafkaBus) Commit(ctx context.Context, topic string, consumerGroup string, offset int64) error
+messaging [package messaging] func (*KafkaBus) Connect(ctx context.Context) error
+messaging [package messaging] func (*KafkaBus) CreateTopic(ctx context.Context, topic string, config TopicConfig) error
+messaging [package messaging] func (*KafkaBus) DeleteTopic(ctx context.Context, topic string) error
+messaging [package messaging] func (*KafkaBus) Disconnect(ctx context.Context) error
+messaging [package messaging] func (*KafkaBus) GetOffset(ctx context.Context, topic string, consumerGroup string) (int64, error)
+messaging [package messaging] func (*KafkaBus) Health(ctx context.Context) (*HealthStatus, error)
+messaging [package messaging] func (*KafkaBus) Publish(ctx context.Context, topic string, msg *Message) error
+messaging [package messaging] func (*KafkaBus) PublishBatch(ctx context.Context, topic string, messages []*Message) error
+messaging [package messaging] func (*KafkaBus) Subscribe(ctx context.Context, topic string, consumerGroup string) (<-chan *Message, error)
+messaging [package messaging] func (*KafkaBus) TopicExists(ctx context.Context, topic string) (bool, error)
+messaging [package messaging] func (*KafkaBus) Transact(ctx context.Context, fn func(tx *KafkaTx) error) error
+messaging [package messaging] func (*KafkaBus) Unsubscribe(ctx context.Context, topic string, consumerGroup string) error
+messaging [package messaging] func (*KafkaTx) Flush(ctx context.Context) error
+messaging [package messaging] func (*KafkaTx) Publish(topic string, msg *Message) error
+messaging [package messaging] func FromJSON(data []byte) (*A2AEnvelope, error)
+messaging [package messaging] func NewA2AEnvelope(from, to A2AAgent, msgType string, payload interface{}) (*A2AEnvelope, error)
+messaging [package messaging] func NewEnvelopeBuilder() *EnvelopeBuilder
+messaging [package messaging] func NewKafkaBus(config BusConfig) (*KafkaBus, error)
+messaging [package messaging] type A2AAccessControl struct
+messaging [package messaging] type A2AAccessControl struct field AllowedAgents []string
+messaging [package messaging] type A2AAccessControl struct field DeniedAgents []string
+messaging [package messaging] type A2AAccessControl struct field MinTrustLevel float64
+messaging [package messaging] type A2AAccessControl struct field RequiredCapabilities []string
+messaging [package messaging] type A2AAgent struct
+messaging [package messaging] type A2AAgent struct field Address string
+messaging [package messaging] type A2AAgent struct field ID string
+messaging [package messaging] type A2AAgent struct field Metadata map[string]string
+messaging [package messaging] type A2AAgent struct field Name string
+messaging [package messaging] type A2AAgent struct field Type string
+messaging [package messaging] type A2AEnvelope struct
+messaging [package messaging] type A2AEnvelope struct field Header A2AHeader
+messaging [package messaging] type A2AEnvelope struct field Payload json.RawMessage
+messaging [package messaging] type A2AEnvelope struct field Security *A2ASecurity
+messaging [package messaging] type A2AEnvelope struct field Trace *A2ATrace
+messaging [package messaging] type A2AHeader struct
+messaging [package messaging] type A2AHeader struct field CausationID string
+messaging [package messaging] type A2AHeader struct field ContentEncoding string
+messaging [package messaging] type A2AHeader struct field ContentLength int64
+messaging [package messaging] type A2AHeader struct field ContentType string
+messaging [package messaging] type A2AHeader struct field ConversationID string
+messaging [package messaging] type A2AHeader struct field CorrelationID string
+messaging [package messaging] type A2AHeader struct field Expiration *time.Time
+messaging [package messaging] type A2AHeader struct field From A2AAgent
+messaging [package messaging] type A2AHeader struct field MessageID string
+messaging [package messaging] type A2AHeader struct field Metadata map[string]interface{}
+messaging [package messaging] type A2AHeader struct field Priority int
+messaging [package messaging] type A2AHeader struct field ReplyTo *A2AAgent
+messaging [package messaging] type A2AHeader struct field Subject string
+messaging [package messaging] type A2AHeader struct field Timestamp time.Time
+messaging [package messaging] type A2AHeader struct field To []A2AAgent
+messaging [package messaging] type A2AHeader struct field Type string
+messaging [package messaging] type A2AHeader struct field Version string
+messaging [package messaging] type A2AProtocolError struct
+messaging [package messaging] type A2AProtocolError struct field Code string
+messaging [package messaging] type A2AProtocolError struct field Details string
+messaging [package messaging] type A2AProtocolError struct field Message string
+messaging [package messaging] type A2ASecurity struct
+messaging [package messaging] type A2ASecurity struct field AccessControl *A2AAccessControl
+messaging [package messaging] type A2ASecurity struct field Certificate string
+messaging [package messaging] type A2ASecurity struct field Encrypted bool
+messaging [package messaging] type A2ASecurity struct field EncryptionAlgorithm string
+messaging [package messaging] type A2ASecurity struct field KeyID string
+messaging [package messaging] type A2ASecurity struct field PublicKey string
+messaging [package messaging] type A2ASecurity struct field Signature string
+messaging [package messaging] type A2ASecurity struct field SignatureAlgorithm string
+messaging [package messaging] type A2ATrace struct
+messaging [package messaging] type A2ATrace struct field Baggage map[string]string
+messaging [package messaging] type A2ATrace struct field Hops int
+messaging [package messaging] type A2ATrace struct field ParentSpanID string
+messaging [package messaging] type A2ATrace struct field Path []string
+messaging [package messaging] type A2ATrace struct field SamplingRate float64
+messaging [package messaging] type A2ATrace struct field SpanID string
+messaging [package messaging] type A2ATrace struct field TraceID string
+messaging [package messaging] type AuthConfig struct
+messaging [package messaging] type AuthConfig struct field Mechanism string
+messaging [package messaging] type AuthConfig struct field Password string
+messaging [package messaging] type AuthConfig struct field Token string
+messaging [package messaging] type AuthConfig struct field Username string
+messaging [package messaging] type BusConfig struct
+messaging [package messaging] type BusConfig struct field Auth AuthConfig
+messaging [package messaging] type BusConfig struct field Backend string
+messaging [package messaging] type BusConfig struct field Brokers []string
+messaging [package messaging] type BusConfig struct field ClientID string
+messaging [package messaging] type BusConfig struct field ConsumerConfig ConsumerConfig
+messaging [package messaging] type BusConfig struct field ProducerConfig ProducerConfig
+messaging [package messaging] type BusConfig struct field TLS TLSConfig
+messaging [package messaging] type BusConfig struct field Timeouts TimeoutConfig
+messaging [package messaging] type ConsumerConfig struct
+messaging [package messaging] type ConsumerConfig struct field AutoCommit bool
+messaging [package messaging] type ConsumerConfig struct field AutoCommitInterval time.Duration
+messaging [package messaging] type ConsumerConfig struct field FetchMaxBytes int32
+messaging [package messaging] type ConsumerConfig struct field FetchMinBytes int32
+messaging [package messaging] type ConsumerConfig struct field GroupID string
+messaging [package messaging] type ConsumerConfig struct field IsolationLevel string
+messaging [package messaging] type ConsumerConfig struct field MaxPollRecords int
+messaging [package messaging] type ConsumerConfig struct field OffsetReset string
+messaging [package messaging] type ConsumerConfig struct field RebalanceTimeout time.Duration
+messaging [package messaging] type ConsumerConfig struct field SessionTimeout time.Duration
+messaging [package messaging] type ConsumerGroup interface method Committed(ctx context.Context, topics []string) (map[string]int64, error)
+messaging [package messaging] type ConsumerGroup interface method Pause(ctx context.Context, topics []string) error
+messaging [package messaging] type ConsumerGroup interface method RegisterHandler(handler MessageHandler)
+messaging [package messaging] type ConsumerGroup interface method Resume(ctx context.Context, topics []string) error
+messaging [package messaging] type ConsumerGroup interface method Start(ctx context.Context) error
+messaging [package messaging] type ConsumerGroup interface method Stop(ctx context.Context) error
+messaging [package messaging] type EnvelopeBuilder struct
+messaging [package messaging] type HealthStatus struct
+messaging [package messaging] type HealthStatus struct field Brokers []string
+messaging [package messaging] type HealthStatus struct field Connected bool
+messaging [package messaging] type HealthStatus struct field LastCheck time.Time
+messaging [package messaging] type HealthStatus struct field LastError string
+messaging [package messaging] type HealthStatus struct field Latency LatencyMetrics
+messaging [package messaging] type HealthStatus struct field Topics int
+messaging [package messaging] type KafkaBus struct
+messaging [package messaging] type KafkaMetrics struct
+messaging [package messaging] type KafkaMetrics struct field ActiveConsumers int
+messaging [package messaging] type KafkaMetrics struct field BytesConsumed int64
+messaging [package messaging] type KafkaMetrics struct field BytesProduced int64
+messaging [package messaging] type KafkaMetrics struct field ConsumeErrors int64
+messaging [package messaging] type KafkaMetrics struct field ConsumeLatencyP50 time.Duration
+messaging [package messaging] type KafkaMetrics struct field ConsumeLatencyP99 time.Duration
+messaging [package messaging] type KafkaMetrics struct field MessagesConsumed int64
+messaging [package messaging] type KafkaMetrics struct field MessagesProduced int64
+messaging [package messaging] type KafkaMetrics struct field PartitionsAssigned int
+messaging [package messaging] type KafkaMetrics struct field ProduceErrors int64
+messaging [package messaging] type KafkaMetrics struct field ProduceLatencyP50 time.Duration
+messaging [package messaging] type KafkaMetrics struct field ProduceLatencyP99 time.Duration
+messaging [package messaging] type KafkaMetrics struct field TopicsSubscribed int
+messaging [package messaging] type KafkaTx struct
+messaging [package messaging] type LatencyMetrics struct
+messaging [package messaging] type LatencyMetrics struct field ConsumeP50 time.Duration
+messaging [package messaging] type LatencyMetrics struct field ConsumeP99 time.Duration
+messaging [package messaging] type LatencyMetrics struct field ProduceP50 time.Duration
+messaging [package messaging] type LatencyMetrics struct field ProduceP99 time.Duration
+messaging [package messaging] type Message struct
+messaging [package messaging] type Message struct field Attributes map[string]interface{}
+messaging [package messaging] type Message struct field Headers map[string]string
+messaging [package messaging] type Message struct field Key string
+messaging [package messaging] type Message struct field Offset int64
+messaging [package messaging] type Message struct field Partition int32
+messaging [package messaging] type Message struct field Timestamp time.Time
+messaging [package messaging] type Message struct field Topic string
+messaging [package messaging] type Message struct field Value []byte
+messaging [package messaging] type MessageBus interface method Commit(ctx context.Context, topic string, consumerGroup string, offset int64) error
+messaging [package messaging] type MessageBus interface method Connect(ctx context.Context) error
+messaging [package messaging] type MessageBus interface method CreateTopic(ctx context.Context, topic string, config TopicConfig) error
+messaging [package messaging] type MessageBus interface method DeleteTopic(ctx context.Context, topic string) error
+messaging [package messaging] type MessageBus interface method Disconnect(ctx context.Context) error
+messaging [package messaging] type MessageBus interface method GetOffset(ctx context.Context, topic string, consumerGroup string) (int64, error)
+messaging [package messaging] type MessageBus interface method Health(ctx context.Context) (*HealthStatus, error)
+messaging [package messaging] type MessageBus interface method Publish(ctx context.Context, topic string, msg *Message) error
+messaging [package messaging] type MessageBus interface method PublishBatch(ctx context.Context, topic string, messages []*Message) error
+messaging [package messaging] type MessageBus interface method Subscribe(ctx context.Context, topic string, consumerGroup string) (<-chan *Message, error)
+messaging [package messaging] type MessageBus interface method TopicExists(ctx context.Context, topic string) (bool, error)
+messaging [package messaging] type MessageBus interface method Unsubscribe(ctx context.Context, topic string, consumerGroup string) error
+messaging [package messaging] type MessageBusFactory interface method Create(ctx context.Context, config BusConfig) (MessageBus, error)
+messaging [package messaging] type MessageBusFactory interface method SupportedBackends() []string
+messaging [package messaging] type MessageHandler func(ctx context.Context, msg *Message) error
+messaging [package messaging] type ProducerConfig struct
+messaging [package messaging] type ProducerConfig struct field Acks int16
+messaging [package messaging] type ProducerConfig struct field BatchSize int
+messaging [package messaging] type ProducerConfig struct field BufferMemory int64
+messaging [package messaging] type ProducerConfig struct field CompressionType string
+messaging [package messaging] type ProducerConfig struct field Idempotent bool
+messaging [package messaging] type ProducerConfig struct field LingerMs int
+messaging [package messaging] type ProducerConfig struct field MaxRetries int
+messaging [package messaging] type ProducerConfig struct field RetryBackoff time.Duration
+messaging [package messaging] type ProducerConfig struct field TransactionalID string
+messaging [package messaging] type TLSConfig struct
+messaging [package messaging] type TLSConfig struct field CACert string
+messaging [package messaging] type TLSConfig struct field ClientCert string
+messaging [package messaging] type TLSConfig struct field ClientKey string
+messaging [package messaging] type TLSConfig struct field Enabled bool
+messaging [package messaging] type TLSConfig struct field InsecureSkipVerify bool
+messaging [package messaging] type TimeoutConfig struct
+messaging [package messaging] type TimeoutConfig struct field Connect time.Duration
+messaging [package messaging] type TimeoutConfig struct field Health time.Duration
+messaging [package messaging] type TimeoutConfig struct field Publish time.Duration
+messaging [package messaging] type TimeoutConfig struct field Subscribe time.Duration
+messaging [package messaging] type TopicConfig struct
+messaging [package messaging] type TopicConfig struct field CleanupPolicy string
+messaging [package messaging] type TopicConfig struct field Compression string
+messaging [package messaging] type TopicConfig struct field CustomConfig map[string]string
+messaging [package messaging] type TopicConfig struct field MaxMessageBytes int32
+messaging [package messaging] type TopicConfig struct field MinInSyncReplicas int16
+messaging [package messaging] type TopicConfig struct field Partitions int32
+messaging [package messaging] type TopicConfig struct field ReplicationFactor int16
+messaging [package messaging] type TopicConfig struct field RetentionMs int64
+messaging/bustest [package bustest] func Run(t *testing.T, mk func() messaging.MessageBus, o Options)
+messaging/bustest [package bustest] type Options struct
+messaging/bustest [package bustest] type Options struct field CommitNext bool
+messaging/bustest [package bustest] type Options struct field Settle time.Duration
+messaging/bustest [package bustest] type Options struct field Topic string
+messaging/nats [package nats] const HeaderKey
+messaging/nats [package nats] func (*Bus) Commit(ctx context.Context, topic, group string, offset int64) error
+messaging/nats [package nats] func (*Bus) Connect(ctx context.Context) error
+messaging/nats [package nats] func (*Bus) CreateTopic(ctx context.Context, topic string, cfg messaging.TopicConfig) error
+messaging/nats [package nats] func (*Bus) DeleteTopic(ctx context.Context, topic string) error
+messaging/nats [package nats] func (*Bus) Disconnect(ctx context.Context) error
+messaging/nats [package nats] func (*Bus) GetOffset(ctx context.Context, topic, group string) (int64, error)
+messaging/nats [package nats] func (*Bus) Health(ctx context.Context) (*messaging.HealthStatus, error)
+messaging/nats [package nats] func (*Bus) Publish(ctx context.Context, topic string, msg *messaging.Message) error
+messaging/nats [package nats] func (*Bus) PublishBatch(ctx context.Context, topic string, msgs []*messaging.Message) error
+messaging/nats [package nats] func (*Bus) Subscribe(ctx context.Context, topic, group string) (<-chan *messaging.Message, error)
+messaging/nats [package nats] func (*Bus) TopicExists(ctx context.Context, topic string) (bool, error)
+messaging/nats [package nats] func (*Bus) Unsubscribe(ctx context.Context, topic, group string) error
+messaging/nats [package nats] func New(cfg messaging.BusConfig) (*Bus, error)
+messaging/nats [package nats] func StreamName(topic string) string
+messaging/nats [package nats] type Bus struct
+messaging/rabbitmq [package rabbitmq] func (*Bus) Commit(ctx context.Context, topic, group string, offset int64) error
+messaging/rabbitmq [package rabbitmq] func (*Bus) Connect(ctx context.Context) error
+messaging/rabbitmq [package rabbitmq] func (*Bus) CreateTopic(ctx context.Context, topic string, _ messaging.TopicConfig) error
+messaging/rabbitmq [package rabbitmq] func (*Bus) DeleteTopic(ctx context.Context, topic string) error
+messaging/rabbitmq [package rabbitmq] func (*Bus) Disconnect(ctx context.Context) error
+messaging/rabbitmq [package rabbitmq] func (*Bus) GetOffset(ctx context.Context, topic, group string) (int64, error)
+messaging/rabbitmq [package rabbitmq] func (*Bus) Health(ctx context.Context) (*messaging.HealthStatus, error)
+messaging/rabbitmq [package rabbitmq] func (*Bus) Publish(ctx context.Context, topic string, msg *messaging.Message) error
+messaging/rabbitmq [package rabbitmq] func (*Bus) PublishBatch(ctx context.Context, topic string, msgs []*messaging.Message) error
+messaging/rabbitmq [package rabbitmq] func (*Bus) Subscribe(ctx context.Context, topic, group string) (<-chan *messaging.Message, error)
+messaging/rabbitmq [package rabbitmq] func (*Bus) TopicExists(ctx context.Context, topic string) (bool, error)
+messaging/rabbitmq [package rabbitmq] func (*Bus) Unsubscribe(ctx context.Context, topic, group string) error
+messaging/rabbitmq [package rabbitmq] func New(cfg messaging.BusConfig) (*Bus, error)
+messaging/rabbitmq [package rabbitmq] type Bus struct
+messaging/rabbitmq [package rabbitmq] var ErrNotSupported
+metrics [package metrics] func (*Registry) Handler() http.Handler
+metrics [package metrics] func (*Registry) IncCounter(name string, labels map[string]string)
+metrics [package metrics] func (*Registry) ObserveHistogram(name string, value float64, labels map[string]string)
+metrics [package metrics] func (*Registry) ObserveTender(res *coordination.CoordinationResult, rep *coordination.AuctionReport)
+metrics [package metrics] func (*Registry) Prometheus() *prometheus.Registry
+metrics [package metrics] func New() *Registry
+metrics [package metrics] func Since(t time.Time) float64
+metrics [package metrics] type Registry struct
+metrics [package metrics] type Registry struct field Silent prometheus.Counter
+metrics [package metrics] type Registry struct field TenderLatency *prometheus.HistogramVec
+metrics [package metrics] type Registry struct field Tenders *prometheus.CounterVec
+orchestration [package orchestration] const AgentNode
+orchestration [package orchestration] const ApprovalTypeAuthorization
+orchestration [package orchestration] const ApprovalTypeDecision
+orchestration [package orchestration] const ApprovalTypeReview
+orchestration [package orchestration] const ApprovalTypeSelection
+orchestration [package orchestration] const ApprovalTypeVerification
+orchestration [package orchestration] const ConditionNode
+orchestration [package orchestration] const DecisionApprove
+orchestration [package orchestration] const DecisionDelegate
+orchestration [package orchestration] const DecisionReject
+orchestration [package orchestration] const DecisionRequestInfo
+orchestration [package orchestration] const EndNode
+orchestration [package orchestration] const HumanApprovalNode
+orchestration [package orchestration] const ParallelNode
+orchestration [package orchestration] const StatusApprovalApproved
+orchestration [package orchestration] const StatusApprovalCanceled
+orchestration [package orchestration] const StatusApprovalExpired
+orchestration [package orchestration] const StatusApprovalPending
+orchestration [package orchestration] const StatusApprovalRejected
+orchestration [package orchestration] const StatusCancelled
+orchestration [package orchestration] const StatusCompleted
+orchestration [package orchestration] const StatusFailed
+orchestration [package orchestration] const StatusHumanApproval
+orchestration [package orchestration] const StatusPending
+orchestration [package orchestration] const StatusRunning
+orchestration [package orchestration] const StatusWaiting
+orchestration [package orchestration] const SubgraphNode
+orchestration [package orchestration] func (*ApprovalBuilder) Build() *ApprovalRequest
+orchestration [package orchestration] func (*ApprovalBuilder) RequireApprovals(count int) *ApprovalBuilder
+orchestration [package orchestration] func (*ApprovalBuilder) WithApprovers(approverIDs ...string) *ApprovalBuilder
+orchestration [package orchestration] func (*ApprovalBuilder) WithDeadline(deadline time.Time) *ApprovalBuilder
+orchestration [package orchestration] func (*ApprovalBuilder) WithDescription(description string) *ApprovalBuilder
+orchestration [package orchestration] func (*ApprovalBuilder) WithOption(option ApprovalOption) *ApprovalBuilder
+orchestration [package orchestration] func (*ApprovalBuilder) WithType(approvalType ApprovalType) *ApprovalBuilder
+orchestration [package orchestration] func (*GraphBuilder) Build() *StateGraph
+orchestration [package orchestration] func (*GraphBuilder) BuildE() (*StateGraph, error)
+orchestration [package orchestration] func (*GraphBuilder) WithEdge(from, to string, condition EdgeCondition) *GraphBuilder
+orchestration [package orchestration] func (*GraphBuilder) WithEntryPoint(nodeID string) *GraphBuilder
+orchestration [package orchestration] func (*GraphBuilder) WithNode(node *Node) *GraphBuilder
+orchestration [package orchestration] func (*HITLMetrics) Snapshot() HITLMetrics
+orchestration [package orchestration] func (*HumanInTheLoop) CancelApproval(ctx context.Context, requestID string) error
+orchestration [package orchestration] func (*HumanInTheLoop) GetApprovalStatus(requestID string) (ApprovalStatus, error)
+orchestration [package orchestration] func (*HumanInTheLoop) RegisterApprover(approver *Approver) error
+orchestration [package orchestration] func (*HumanInTheLoop) RequestApproval(ctx context.Context, request *ApprovalRequest) error
+orchestration [package orchestration] func (*HumanInTheLoop) SubmitResponse(ctx context.Context, response *ApprovalResponse) error
+orchestration [package orchestration] func (*HumanInTheLoop) WaitForApproval(ctx context.Context, requestID string) (*ApprovalRequest, error)
+orchestration [package orchestration] func (*StateGraph) AddEdge(edge *Edge) error
+orchestration [package orchestration] func (*StateGraph) AddNode(node *Node) error
+orchestration [package orchestration] func (*StateGraph) Execute(ctx context.Context, initialState map[string]interface{}) error
+orchestration [package orchestration] func (*StateGraph) SetEntryPoint(nodeID string) error
+orchestration [package orchestration] func (*StateGraph) Status() (ExecutionStatus, error)
+orchestration [package orchestration] func NewApprovalBuilder(id, title string) *ApprovalBuilder
+orchestration [package orchestration] func NewGraphBuilder(id, name string) *GraphBuilder
+orchestration [package orchestration] func NewHumanInTheLoop(id string, config HITLConfig) *HumanInTheLoop
+orchestration [package orchestration] func NewStateGraph(id, name string) *StateGraph
+orchestration [package orchestration] type ApprovalBuilder struct
+orchestration [package orchestration] type ApprovalDecision string
+orchestration [package orchestration] type ApprovalNotifier interface method Notify(ctx context.Context, approver *Approver, request *ApprovalRequest) error
+orchestration [package orchestration] type ApprovalOption struct
+orchestration [package orchestration] type ApprovalOption struct field Consequences string
+orchestration [package orchestration] type ApprovalOption struct field Description string
+orchestration [package orchestration] type ApprovalOption struct field ID string
+orchestration [package orchestration] type ApprovalOption struct field Label string
+orchestration [package orchestration] type ApprovalOption struct field Recommended bool
+orchestration [package orchestration] type ApprovalOption struct field Value interface{}
+orchestration [package orchestration] type ApprovalRecord struct
+orchestration [package orchestration] type ApprovalRecord struct field CompletedAt time.Time
+orchestration [package orchestration] type ApprovalRecord struct field Duration time.Duration
+orchestration [package orchestration] type ApprovalRecord struct field FinalStatus ApprovalStatus
+orchestration [package orchestration] type ApprovalRecord struct field Request *ApprovalRequest
+orchestration [package orchestration] type ApprovalRecord struct field Responses []ApprovalResponse
+orchestration [package orchestration] type ApprovalRequest struct
+orchestration [package orchestration] type ApprovalRequest struct field AssignedApprovers []string
+orchestration [package orchestration] type ApprovalRequest struct field Context map[string]interface{}
+orchestration [package orchestration] type ApprovalRequest struct field CreatedAt time.Time
+orchestration [package orchestration] type ApprovalRequest struct field Deadline time.Time
+orchestration [package orchestration] type ApprovalRequest struct field Description string
+orchestration [package orchestration] type ApprovalRequest struct field ID string
+orchestration [package orchestration] type ApprovalRequest struct field Metadata map[string]interface{}
+orchestration [package orchestration] type ApprovalRequest struct field Options []ApprovalOption
+orchestration [package orchestration] type ApprovalRequest struct field Priority int
+orchestration [package orchestration] type ApprovalRequest struct field RequiredApprovers int
+orchestration [package orchestration] type ApprovalRequest struct field Responses []ApprovalResponse
+orchestration [package orchestration] type ApprovalRequest struct field Status ApprovalStatus
+orchestration [package orchestration] type ApprovalRequest struct field Title string
+orchestration [package orchestration] type ApprovalRequest struct field Type ApprovalType
+orchestration [package orchestration] type ApprovalResponse struct
+orchestration [package orchestration] type ApprovalResponse struct field ApprovalID string
+orchestration [package orchestration] type ApprovalResponse struct field ApproverID string
+orchestration [package orchestration] type ApprovalResponse struct field Comments string
+orchestration [package orchestration] type ApprovalResponse struct field Decision ApprovalDecision
+orchestration [package orchestration] type ApprovalResponse struct field Metadata map[string]interface{}
+orchestration [package orchestration] type ApprovalResponse struct field SelectedOption string
+orchestration [package orchestration] type ApprovalResponse struct field Timestamp time.Time
+orchestration [package orchestration] type ApprovalStatus string
+orchestration [package orchestration] type ApprovalType string
+orchestration [package orchestration] type Approver struct
+orchestration [package orchestration] type Approver struct field Capabilities []string
+orchestration [package orchestration] type Approver struct field CurrentLoad int
+orchestration [package orchestration] type Approver struct field Email string
+orchestration [package orchestration] type Approver struct field ID string
+orchestration [package orchestration] type Approver struct field MaxConcurrent int
+orchestration [package orchestration] type Approver struct field Metadata map[string]interface{}
+orchestration [package orchestration] type Approver struct field Name string
+orchestration [package orchestration] type Approver struct field ResponseTime time.Duration
+orchestration [package orchestration] type Approver struct field Role string
+orchestration [package orchestration] type CheckpointMetadata struct
+orchestration [package orchestration] type CheckpointMetadata struct field GraphID string
+orchestration [package orchestration] type CheckpointMetadata struct field ID string
+orchestration [package orchestration] type CheckpointMetadata struct field NodeID string
+orchestration [package orchestration] type CheckpointMetadata struct field Size int64
+orchestration [package orchestration] type CheckpointMetadata struct field Timestamp time.Time
+orchestration [package orchestration] type Checkpointer interface method Delete(ctx context.Context, checkpointID string) error
+orchestration [package orchestration] type Checkpointer interface method List(ctx context.Context, graphID string) ([]CheckpointMetadata, error)
+orchestration [package orchestration] type Checkpointer interface method Load(ctx context.Context, graphID string) (GraphState, error)
+orchestration [package orchestration] type Checkpointer interface method Save(ctx context.Context, state GraphState) error
+orchestration [package orchestration] type Edge struct
+orchestration [package orchestration] type Edge struct field Condition EdgeCondition
+orchestration [package orchestration] type Edge struct field From string
+orchestration [package orchestration] type Edge struct field Metadata map[string]interface{}
+orchestration [package orchestration] type Edge struct field To string
+orchestration [package orchestration] type Edge struct field Weight int
+orchestration [package orchestration] type EdgeCondition func(ctx context.Context, state GraphState) (bool, error)
+orchestration [package orchestration] type ExecutionStatus string
+orchestration [package orchestration] type GraphBuilder struct
+orchestration [package orchestration] type GraphConfig struct
+orchestration [package orchestration] type GraphConfig struct field CheckpointInterval time.Duration
+orchestration [package orchestration] type GraphConfig struct field EnableCheckpoints bool
+orchestration [package orchestration] type GraphConfig struct field EnableMetrics bool
+orchestration [package orchestration] type GraphConfig struct field MaxExecutionTime time.Duration
+orchestration [package orchestration] type GraphConfig struct field ParallelExecutionLimit int
+orchestration [package orchestration] type GraphConfig struct field RetryBackoff time.Duration
+orchestration [package orchestration] type GraphMetrics struct
+orchestration [package orchestration] type GraphMetrics struct field MaxNodeLatency time.Duration
+orchestration [package orchestration] type GraphMetrics struct field NodesExecuted int64
+orchestration [package orchestration] type GraphMetrics struct field NodesFailed int64
+orchestration [package orchestration] type GraphMetrics struct field NodesSucceeded int64
+orchestration [package orchestration] type GraphMetrics struct field Retries int64
+orchestration [package orchestration] type GraphMetrics struct field TotalDuration time.Duration
+orchestration [package orchestration] type GraphState struct
+orchestration [package orchestration] type GraphState struct field CurrentNode string
+orchestration [package orchestration] type GraphState struct field Data map[string]interface{}
+orchestration [package orchestration] type GraphState struct field Error error
+orchestration [package orchestration] type GraphState struct field History []StateTransition
+orchestration [package orchestration] type GraphState struct field Metadata map[string]interface{}
+orchestration [package orchestration] type GraphState struct field StartedAt time.Time
+orchestration [package orchestration] type GraphState struct field Status ExecutionStatus
+orchestration [package orchestration] type GraphState struct field UpdatedAt time.Time
+orchestration [package orchestration] type HITLConfig struct
+orchestration [package orchestration] type HITLConfig struct field AutoRejectOnTimeout bool
+orchestration [package orchestration] type HITLConfig struct field DefaultTimeout time.Duration
+orchestration [package orchestration] type HITLConfig struct field EscalationDelay time.Duration
+orchestration [package orchestration] type HITLConfig struct field EscalationEnabled bool
+orchestration [package orchestration] type HITLConfig struct field MinimumApprovers int
+orchestration [package orchestration] type HITLConfig struct field RequireConsensus bool
+orchestration [package orchestration] type HITLMetrics struct
+orchestration [package orchestration] type HITLMetrics struct field AverageResponseTime time.Duration
+orchestration [package orchestration] type HITLMetrics struct field P95ResponseTime time.Duration
+orchestration [package orchestration] type HITLMetrics struct field RequestsApproved int64
+orchestration [package orchestration] type HITLMetrics struct field RequestsCanceled int64
+orchestration [package orchestration] type HITLMetrics struct field RequestsCreated int64
+orchestration [package orchestration] type HITLMetrics struct field RequestsEscalated int64
+orchestration [package orchestration] type HITLMetrics struct field RequestsExpired int64
+orchestration [package orchestration] type HITLMetrics struct field RequestsRejected int64
+orchestration [package orchestration] type HumanInTheLoop struct
+orchestration [package orchestration] type HumanInTheLoop struct field ApprovalHistory []ApprovalRecord
+orchestration [package orchestration] type HumanInTheLoop struct field Approvers map[string]*Approver
+orchestration [package orchestration] type HumanInTheLoop struct field Config HITLConfig
+orchestration [package orchestration] type HumanInTheLoop struct field ID string
+orchestration [package orchestration] type HumanInTheLoop struct field Metrics *HITLMetrics
+orchestration [package orchestration] type HumanInTheLoop struct field Notifier ApprovalNotifier
+orchestration [package orchestration] type HumanInTheLoop struct field PendingApprovals map[string]*ApprovalRequest
+orchestration [package orchestration] type Node struct
+orchestration [package orchestration] type Node struct field Handler NodeHandler
+orchestration [package orchestration] type Node struct field ID string
+orchestration [package orchestration] type Node struct field MaxRetries int
+orchestration [package orchestration] type Node struct field Metadata map[string]interface{}
+orchestration [package orchestration] type Node struct field Retryable bool
+orchestration [package orchestration] type Node struct field Timeout time.Duration
+orchestration [package orchestration] type Node struct field Type NodeType
+orchestration [package orchestration] type NodeHandler func(ctx context.Context, state GraphState) (GraphState, error)
+orchestration [package orchestration] type NodeType string
+orchestration [package orchestration] type StateGraph struct
+orchestration [package orchestration] type StateGraph struct field Checkpointer Checkpointer
+orchestration [package orchestration] type StateGraph struct field Config GraphConfig
+orchestration [package orchestration] type StateGraph struct field Edges []*Edge
+orchestration [package orchestration] type StateGraph struct field EntryPoint string
+orchestration [package orchestration] type StateGraph struct field ID string
+orchestration [package orchestration] type StateGraph struct field Metrics *GraphMetrics
+orchestration [package orchestration] type StateGraph struct field Name string
+orchestration [package orchestration] type StateGraph struct field Nodes map[string]*Node
+orchestration [package orchestration] type StateGraph struct field State GraphState
+orchestration [package orchestration] type StateTransition struct
+orchestration [package orchestration] type StateTransition struct field Data map[string]interface{}
+orchestration [package orchestration] type StateTransition struct field FromNode string
+orchestration [package orchestration] type StateTransition struct field Reason string
+orchestration [package orchestration] type StateTransition struct field Timestamp time.Time
+orchestration [package orchestration] type StateTransition struct field ToNode string
+otel [package otel] func (*Tracer) AddEvent(ctx context.Context, name string, attrs ...attribute.KeyValue)
+otel [package otel] func (*Tracer) ExtractContext(ctx context.Context, carrier propagation.TextMapCarrier) context.Context
+otel [package otel] func (*Tracer) InjectContext(ctx context.Context, carrier propagation.TextMapCarrier)
+otel [package otel] func (*Tracer) Middleware(next http.Handler) http.Handler
+otel [package otel] func (*Tracer) RecordError(ctx context.Context, err error)
+otel [package otel] func (*Tracer) SetAttributes(ctx context.Context, attrs ...attribute.KeyValue)
+otel [package otel] func (*Tracer) Shutdown(ctx context.Context) error
+otel [package otel] func (*Tracer) StartAgentSpan(ctx context.Context, agentID, agentType, operation string) (context.Context, trace.Span)
+otel [package otel] func (*Tracer) StartDBSpan(ctx context.Context, operation, table string) (context.Context, trace.Span)
+otel [package otel] func (*Tracer) StartHTTPSpan(ctx context.Context, method, url string) (context.Context, trace.Span)
+otel [package otel] func (*Tracer) StartMessageSpan(ctx context.Context, messageID, messageType, direction string) (context.Context, trace.Span)
+otel [package otel] func (*Tracer) StartSpan(ctx context.Context, name string, opts ...trace.SpanStartOption) (context.Context, trace.Span)
+otel [package otel] func (*Tracer) WithTracing(name string, fn TraceableFunc) TraceableFunc
+otel [package otel] func (*TracerRegistry) Get(name string) (*Tracer, error)
+otel [package otel] func (*TracerRegistry) Register(name string, tracer *Tracer)
+otel [package otel] func (*TracerRegistry) ShutdownAll(ctx context.Context) error
+otel [package otel] func (*noopExporter) ExportSpans(ctx context.Context, spans []sdktrace.ReadOnlySpan) error
+otel [package otel] func (*noopExporter) Shutdown(ctx context.Context) error
+otel [package otel] func ExtractSpanContext(ctx context.Context) *SpanContext
+otel [package otel] func NewTracer(config TracerConfig) (*Tracer, error)
+otel [package otel] func NewTracerRegistry() *TracerRegistry
+otel [package otel] type ExporterConfig struct
+otel [package otel] type ExporterConfig struct field BatchTimeout time.Duration
+otel [package otel] type ExporterConfig struct field Endpoint string
+otel [package otel] type ExporterConfig struct field Headers map[string]string
+otel [package otel] type ExporterConfig struct field MaxBatchSize int
+otel [package otel] type ExporterConfig struct field TLS TLSConfig
+otel [package otel] type ExporterConfig struct field Type string
+otel [package otel] type ExporterConfig struct field Writer io.Writer
+otel [package otel] type RateLimiterConfig struct
+otel [package otel] type RateLimiterConfig struct field MaxTracesPerSecond int
+otel [package otel] type SamplingConfig struct
+otel [package otel] type SamplingConfig struct field RateLimiter *RateLimiterConfig
+otel [package otel] type SamplingConfig struct field Ratio float64
+otel [package otel] type SamplingConfig struct field Strategy string
+otel [package otel] type SpanContext struct
+otel [package otel] type SpanContext struct field SpanID string
+otel [package otel] type SpanContext struct field TraceFlags byte
+otel [package otel] type SpanContext struct field TraceID string
+otel [package otel] type SpanContext struct field TraceState string
+otel [package otel] type TLSConfig struct
+otel [package otel] type TLSConfig struct field CACert string
+otel [package otel] type TLSConfig struct field ClientCert string
+otel [package otel] type TLSConfig struct field ClientKey string
+otel [package otel] type TLSConfig struct field Enabled bool
+otel [package otel] type TLSConfig struct field InsecureSkipVerify bool
+otel [package otel] type TraceableFunc func(ctx context.Context) error
+otel [package otel] type Tracer struct
+otel [package otel] type TracerConfig struct
+otel [package otel] type TracerConfig struct field Attributes map[string]string
+otel [package otel] type TracerConfig struct field Environment string
+otel [package otel] type TracerConfig struct field Exporter ExporterConfig
+otel [package otel] type TracerConfig struct field Sampling SamplingConfig
+otel [package otel] type TracerConfig struct field ServiceName string
+otel [package otel] type TracerConfig struct field ServiceVersion string
+otel [package otel] type TracerRegistry struct
+resilience [package resilience] const StateClosed
+resilience [package resilience] const StateHalfOpen
+resilience [package resilience] const StateOpen
+resilience [package resilience] func (*CircuitBreaker) Execute(ctx context.Context, fn func(context.Context) (interface{}, error)) (interface{}, error)
+resilience [package resilience] func (*CircuitBreaker) GetMetrics() CircuitBreakerMetrics
+resilience [package resilience] func (*CircuitBreaker) GetState() CircuitState
+resilience [package resilience] func (*CircuitBreaker) Reset()
+resilience [package resilience] func (*CircuitBreakerRegistry) Get(name string) (*CircuitBreaker, error)
+resilience [package resilience] func (*CircuitBreakerRegistry) GetAllMetrics() map[string]CircuitBreakerMetrics
+resilience [package resilience] func (*CircuitBreakerRegistry) GetOrCreate(name string, config CircuitBreakerConfig) *CircuitBreaker
+resilience [package resilience] func (*CircuitBreakerRegistry) List() []string
+resilience [package resilience] func NewCircuitBreaker(name string, config CircuitBreakerConfig) *CircuitBreaker
+resilience [package resilience] func NewCircuitBreakerRegistry() *CircuitBreakerRegistry
+resilience [package resilience] type CircuitBreaker struct
+resilience [package resilience] type CircuitBreaker struct field Config CircuitBreakerConfig
+resilience [package resilience] type CircuitBreaker struct field Metrics *CircuitBreakerMetrics
+resilience [package resilience] type CircuitBreaker struct field Name string
+resilience [package resilience] type CircuitBreaker struct field State CircuitState
+resilience [package resilience] type CircuitBreakerConfig struct
+resilience [package resilience] type CircuitBreakerConfig struct field FailureThreshold float64
+resilience [package resilience] type CircuitBreakerConfig struct field HalfOpenRequests int
+resilience [package resilience] type CircuitBreakerConfig struct field IsFailure func(error) bool
+resilience [package resilience] type CircuitBreakerConfig struct field MaxFailures int
+resilience [package resilience] type CircuitBreakerConfig struct field ResetTimeout time.Duration
+resilience [package resilience] type CircuitBreakerConfig struct field Timeout time.Duration
+resilience [package resilience] type CircuitBreakerConfig struct field VolumeThreshold int
+resilience [package resilience] type CircuitBreakerMetrics struct
+resilience [package resilience] type CircuitBreakerMetrics struct field FailedRequests int64
+resilience [package resilience] type CircuitBreakerMetrics struct field LastFailure time.Time
+resilience [package resilience] type CircuitBreakerMetrics struct field RejectedRequests int64
+resilience [package resilience] type CircuitBreakerMetrics struct field StateChanges int64
+resilience [package resilience] type CircuitBreakerMetrics struct field SuccessfulRequests int64
+resilience [package resilience] type CircuitBreakerMetrics struct field TimeInState map[CircuitState]time.Duration
+resilience [package resilience] type CircuitBreakerMetrics struct field TotalRequests int64
+resilience [package resilience] type CircuitBreakerRegistry struct
+resilience [package resilience] type CircuitState string
+resilience [package resilience] var ErrCircuitOpen
+resilience [package resilience] var ErrTimeout
+rules [package rules] type Decision struct
+rules [package rules] type Decision struct field Allow bool
+rules [package rules] type Decision struct field Reasons []string
+rules [package rules] type Decision struct field Result map[string]any
+rules [package rules] type Engine interface method Evaluate(ctx context.Context, query string, input map[string]any) (*Decision, error)
+rules/drools [package drools] func (*Engine) Evaluate(ctx context.Context, container string, input map[string]any) (*rules.Decision, error)
+rules/drools [package drools] func New(cfg Config) *Engine
+rules/drools [package drools] type Config struct
+rules/drools [package drools] type Config struct field BaseURL string
+rules/drools [package drools] type Config struct field FactClass string
+rules/drools [package drools] type Config struct field HTTPClient *http.Client
+rules/drools [package drools] type Config struct field Pass string
+rules/drools [package drools] type Config struct field User string
+rules/drools [package drools] type Engine struct
+rules/opa [package opa] func (*Engine) Evaluate(ctx context.Context, query string, input map[string]any) (*rules.Decision, error)
+rules/opa [package opa] func New(modules map[string]string) *Engine
+rules/opa [package opa] type Engine struct
+state [package state] const StrategyCacheAside
+state [package state] const StrategyReadThrough
+state [package state] const StrategyRefreshAhead
+state [package state] const StrategyWriteBehind
+state [package state] const StrategyWriteThrough
+state [package state] func (*Memory) Close(ctx context.Context) error
+state [package state] func (*Memory) Delete(ctx context.Context, key string) error
+state [package state] func (*Memory) Exists(ctx context.Context, key string) (bool, error)
+state [package state] func (*Memory) Health(ctx context.Context) (*HealthStatus, error)
+state [package state] func (*Memory) List(ctx context.Context, pattern string) ([]string, error)
+state [package state] func (*Memory) Load(ctx context.Context, key string) (interface{}, error)
+state [package state] func (*Memory) Save(ctx context.Context, key string, v interface{}) error
+state [package state] func (*Memory) Transaction(ctx context.Context) (Transaction, error)
+state [package state] func (*Memory) Watch(ctx context.Context, key string) (<-chan StateEvent, error)
+state [package state] func (*MultiBackend) Cache() StateManager
+state [package state] func (*MultiBackend) Close(ctx context.Context) error
+state [package state] func (*MultiBackend) Delete(ctx context.Context, key string) error
+state [package state] func (*MultiBackend) Document() StateManager
+state [package state] func (*MultiBackend) Exists(ctx context.Context, key string) (bool, error)
+state [package state] func (*MultiBackend) Graph() StateManager
+state [package state] func (*MultiBackend) Health(ctx context.Context) (*HealthStatus, error)
+state [package state] func (*MultiBackend) List(ctx context.Context, pattern string) ([]string, error)
+state [package state] func (*MultiBackend) Load(ctx context.Context, key string) (interface{}, error)
+state [package state] func (*MultiBackend) Primary() StateManager
+state [package state] func (*MultiBackend) Save(ctx context.Context, key string, v interface{}) error
+state [package state] func (*MultiBackend) Strategy() string
+state [package state] func (*MultiBackend) Transaction(ctx context.Context) (Transaction, error)
+state [package state] func (*MultiBackend) Watch(ctx context.Context, key string) (<-chan StateEvent, error)
+state [package state] func (*StateError) Error() string
+state [package state] func (*mbTx) Commit(ctx context.Context) error
+state [package state] func (*mbTx) Delete(ctx context.Context, key string) error
+state [package state] func (*mbTx) Save(ctx context.Context, key string, v interface{}) error
+state [package state] func (*memTx) Commit(ctx context.Context) error
+state [package state] func (*memTx) Delete(ctx context.Context, key string) error
+state [package state] func (*memTx) Load(ctx context.Context, key string) (interface{}, error)
+state [package state] func (*memTx) Rollback(ctx context.Context) error
+state [package state] func (*memTx) Save(ctx context.Context, key string, v interface{}) error
+state [package state] func Decode(b []byte) (interface{}, error)
+state [package state] func Encode(v interface{}) ([]byte, error)
+state [package state] func MatchPattern(pattern, key string) bool
+state [package state] func NewMemory(name string) *Memory
+state [package state] func NewMultiBackendManager(cfg MultiBackendConfig) (*MultiBackend, error)
+state [package state] type CachingConfig struct
+state [package state] type CachingConfig struct field Backend string
+state [package state] type CachingConfig struct field Enabled bool
+state [package state] type CachingConfig struct field EvictionPolicy string
+state [package state] type CachingConfig struct field MaxSize int64
+state [package state] type CachingConfig struct field RefreshInterval time.Duration
+state [package state] type CachingConfig struct field TTL time.Duration
+state [package state] type CachingConfig struct field WriteBehind bool
+state [package state] type CachingConfig struct field WriteThrough bool
+state [package state] type EncryptionConfig struct
+state [package state] type EncryptionConfig struct field Algorithm string
+state [package state] type EncryptionConfig struct field Enabled bool
+state [package state] type EncryptionConfig struct field KeyID string
+state [package state] type EncryptionConfig struct field RotationInterval time.Duration
+state [package state] type HealthStatus struct
+state [package state] type HealthStatus struct field Backend string
+state [package state] type HealthStatus struct field Connected bool
+state [package state] type HealthStatus struct field Healthy bool
+state [package state] type HealthStatus struct field KeyCount int64
+state [package state] type HealthStatus struct field LastCheck time.Time
+state [package state] type HealthStatus struct field LastError string
+state [package state] type HealthStatus struct field Latency LatencyMetrics
+state [package state] type HealthStatus struct field StorageUsed int64
+state [package state] type LatencyMetrics struct
+state [package state] type LatencyMetrics struct field LoadP50 time.Duration
+state [package state] type LatencyMetrics struct field LoadP99 time.Duration
+state [package state] type LatencyMetrics struct field SaveP50 time.Duration
+state [package state] type LatencyMetrics struct field SaveP99 time.Duration
+state [package state] type ManagerConfig struct
+state [package state] type ManagerConfig struct field Backend string
+state [package state] type ManagerConfig struct field Caching CachingConfig
+state [package state] type ManagerConfig struct field Compression bool
+state [package state] type ManagerConfig struct field ConnectionString string
+state [package state] type ManagerConfig struct field Encryption EncryptionConfig
+state [package state] type ManagerConfig struct field PoolSize int
+state [package state] type ManagerConfig struct field RetryPolicy RetryPolicy
+state [package state] type ManagerConfig struct field Serialization string
+state [package state] type ManagerConfig struct field TTL time.Duration
+state [package state] type ManagerConfig struct field Timeout time.Duration
+state [package state] type ManagerConfig struct field Versioning bool
+state [package state] type Memory struct
+state [package state] type MultiBackend struct
+state [package state] type MultiBackendConfig struct
+state [package state] type MultiBackendConfig struct field Cache StateManager
+state [package state] type MultiBackendConfig struct field Document StateManager
+state [package state] type MultiBackendConfig struct field Graph StateManager
+state [package state] type MultiBackendConfig struct field Primary StateManager
+state [package state] type MultiBackendConfig struct field Strategy Strategy
+state [package state] type MultiBackendManager interface method Cache() StateManager
+state [package state] type MultiBackendManager interface method Document() StateManager
+state [package state] type MultiBackendManager interface method Graph() StateManager
+state [package state] type MultiBackendManager interface method Primary() StateManager
+state [package state] type MultiBackendManager interface method StateManager
+state [package state] type MultiBackendManager interface method Strategy() string
+state [package state] type RetryPolicy struct
+state [package state] type RetryPolicy struct field BackoffMultiplier float64
+state [package state] type RetryPolicy struct field InitialBackoff time.Duration
+state [package state] type RetryPolicy struct field MaxAttempts int
+state [package state] type RetryPolicy struct field MaxBackoff time.Duration
+state [package state] type RetryPolicy struct field RetryableErrors []string
+state [package state] type SnapshotManager interface method Create(ctx context.Context, keys []string) (*StateSnapshot, error)
+state [package state] type SnapshotManager interface method Delete(ctx context.Context, snapshotID string) error
+state [package state] type SnapshotManager interface method Export(ctx context.Context, snapshotID string, destination string) error
+state [package state] type SnapshotManager interface method Import(ctx context.Context, source string) (*StateSnapshot, error)
+state [package state] type SnapshotManager interface method List(ctx context.Context) ([]*StateSnapshot, error)
+state [package state] type SnapshotManager interface method Restore(ctx context.Context, snapshotID string) error
+state [package state] type StateError struct
+state [package state] type StateError struct field Cause error
+state [package state] type StateError struct field Code string
+state [package state] type StateError struct field Message string
+state [package state] type StateEvent struct
+state [package state] type StateEvent struct field Key string
+state [package state] type StateEvent struct field PreviousState interface{}
+state [package state] type StateEvent struct field State interface{}
+state [package state] type StateEvent struct field Timestamp time.Time
+state [package state] type StateEvent struct field Type string
+state [package state] type StateEvent struct field Version int64
+state [package state] type StateManager interface method Close(ctx context.Context) error
+state [package state] type StateManager interface method Delete(ctx context.Context, key string) error
+state [package state] type StateManager interface method Exists(ctx context.Context, key string) (bool, error)
+state [package state] type StateManager interface method Health(ctx context.Context) (*HealthStatus, error)
+state [package state] type StateManager interface method List(ctx context.Context, pattern string) ([]string, error)
+state [package state] type StateManager interface method Load(ctx context.Context, key string) (interface{}, error)
+state [package state] type StateManager interface method Save(ctx context.Context, key string, state interface{}) error
+state [package state] type StateManager interface method Transaction(ctx context.Context) (Transaction, error)
+state [package state] type StateManager interface method Watch(ctx context.Context, key string) (<-chan StateEvent, error)
+state [package state] type StateManagerFactory interface method Create(ctx context.Context, config ManagerConfig) (StateManager, error)
+state [package state] type StateManagerFactory interface method SupportedBackends() []string
+state [package state] type StateSnapshot struct
+state [package state] type StateSnapshot struct field ID string
+state [package state] type StateSnapshot struct field Keys []string
+state [package state] type StateSnapshot struct field Metadata map[string]string
+state [package state] type StateSnapshot struct field States map[string]interface{}
+state [package state] type StateSnapshot struct field Timestamp time.Time
+state [package state] type StateSnapshot struct field Version int64
+state [package state] type Strategy int
+state [package state] type Transaction interface method Commit(ctx context.Context) error
+state [package state] type Transaction interface method Delete(ctx context.Context, key string) error
+state [package state] type Transaction interface method Load(ctx context.Context, key string) (interface{}, error)
+state [package state] type Transaction interface method Rollback(ctx context.Context) error
+state [package state] type Transaction interface method Save(ctx context.Context, key string, state interface{}) error
+state [package state] var ErrNotSupported
+state [package state] var ErrStateNotFound
+state/mongo [package mongo] func (*Store) Close(ctx context.Context) error
+state/mongo [package mongo] func (*Store) Delete(ctx context.Context, key string) error
+state/mongo [package mongo] func (*Store) Exists(ctx context.Context, key string) (bool, error)
+state/mongo [package mongo] func (*Store) Health(ctx context.Context) (*state.HealthStatus, error)
+state/mongo [package mongo] func (*Store) List(ctx context.Context, pattern string) ([]string, error)
+state/mongo [package mongo] func (*Store) Load(ctx context.Context, key string) (interface{}, error)
+state/mongo [package mongo] func (*Store) Save(ctx context.Context, key string, v interface{}) error
+state/mongo [package mongo] func (*Store) Transaction(ctx context.Context) (state.Transaction, error)
+state/mongo [package mongo] func (*Store) Watch(ctx context.Context, key string) (<-chan state.StateEvent, error)
+state/mongo [package mongo] func (*txn) Commit(ctx context.Context) error
+state/mongo [package mongo] func (*txn) Delete(ctx context.Context, key string) error
+state/mongo [package mongo] func (*txn) Load(ctx context.Context, key string) (interface{}, error)
+state/mongo [package mongo] func (*txn) Rollback(ctx context.Context) error
+state/mongo [package mongo] func (*txn) Save(ctx context.Context, key string, v interface{}) error
+state/mongo [package mongo] func New(ctx context.Context, uri, db, collection string) (*Store, error)
+state/mongo [package mongo] type Store struct
+state/neo4j [package neo4j] func (*Store) Close(ctx context.Context) error
+state/neo4j [package neo4j] func (*Store) Delete(ctx context.Context, key string) error
+state/neo4j [package neo4j] func (*Store) Exists(ctx context.Context, key string) (bool, error)
+state/neo4j [package neo4j] func (*Store) Health(ctx context.Context) (*state.HealthStatus, error)
+state/neo4j [package neo4j] func (*Store) List(ctx context.Context, pattern string) ([]string, error)
+state/neo4j [package neo4j] func (*Store) Load(ctx context.Context, key string) (interface{}, error)
+state/neo4j [package neo4j] func (*Store) Relate(ctx context.Context, fromKey, rel, toKey string) error
+state/neo4j [package neo4j] func (*Store) Save(ctx context.Context, key string, v interface{}) error
+state/neo4j [package neo4j] func (*Store) Transaction(ctx context.Context) (state.Transaction, error)
+state/neo4j [package neo4j] func (*Store) Watch(ctx context.Context, key string) (<-chan state.StateEvent, error)
+state/neo4j [package neo4j] func (*txn) Commit(ctx context.Context) error
+state/neo4j [package neo4j] func (*txn) Delete(ctx context.Context, key string) error
+state/neo4j [package neo4j] func (*txn) Load(ctx context.Context, key string) (interface{}, error)
+state/neo4j [package neo4j] func (*txn) Rollback(ctx context.Context) error
+state/neo4j [package neo4j] func (*txn) Save(ctx context.Context, key string, v interface{}) error
+state/neo4j [package neo4j] func New(ctx context.Context, uri, user, password, database string) (*Store, error)
+state/neo4j [package neo4j] type Store struct
+state/postgres [package postgres] func (*Store) Close(ctx context.Context) error
+state/postgres [package postgres] func (*Store) Delete(ctx context.Context, key string) error
+state/postgres [package postgres] func (*Store) DropTable(ctx context.Context) error
+state/postgres [package postgres] func (*Store) Exists(ctx context.Context, key string) (bool, error)
+state/postgres [package postgres] func (*Store) Health(ctx context.Context) (*state.HealthStatus, error)
+state/postgres [package postgres] func (*Store) List(ctx context.Context, pattern string) ([]string, error)
+state/postgres [package postgres] func (*Store) Load(ctx context.Context, key string) (interface{}, error)
+state/postgres [package postgres] func (*Store) Save(ctx context.Context, key string, v interface{}) error
+state/postgres [package postgres] func (*Store) Transaction(ctx context.Context) (state.Transaction, error)
+state/postgres [package postgres] func (*Store) Watch(ctx context.Context, key string) (<-chan state.StateEvent, error)
+state/postgres [package postgres] func (*txn) Commit(ctx context.Context) error
+state/postgres [package postgres] func (*txn) Delete(ctx context.Context, key string) error
+state/postgres [package postgres] func (*txn) Load(ctx context.Context, key string) (interface{}, error)
+state/postgres [package postgres] func (*txn) Rollback(ctx context.Context) error
+state/postgres [package postgres] func (*txn) Save(ctx context.Context, key string, v interface{}) error
+state/postgres [package postgres] func New(ctx context.Context, dsn, table string) (*Store, error)
+state/postgres [package postgres] type Store struct
+state/redis [package redis] func (*Store) Client() *goredis.Client
+state/redis [package redis] func (*Store) Close(ctx context.Context) error
+state/redis [package redis] func (*Store) Delete(ctx context.Context, key string) error
+state/redis [package redis] func (*Store) Exists(ctx context.Context, key string) (bool, error)
+state/redis [package redis] func (*Store) Health(ctx context.Context) (*state.HealthStatus, error)
+state/redis [package redis] func (*Store) List(ctx context.Context, pattern string) ([]string, error)
+state/redis [package redis] func (*Store) Load(ctx context.Context, key string) (interface{}, error)
+state/redis [package redis] func (*Store) Save(ctx context.Context, key string, v interface{}) error
+state/redis [package redis] func (*Store) Transaction(ctx context.Context) (state.Transaction, error)
+state/redis [package redis] func (*Store) Watch(ctx context.Context, key string) (<-chan state.StateEvent, error)
+state/redis [package redis] func (*txn) Commit(ctx context.Context) error
+state/redis [package redis] func (*txn) Delete(ctx context.Context, key string) error
+state/redis [package redis] func (*txn) Load(ctx context.Context, key string) (interface{}, error)
+state/redis [package redis] func (*txn) Rollback(ctx context.Context) error
+state/redis [package redis] func (*txn) Save(ctx context.Context, key string, v interface{}) error
+state/redis [package redis] func New(ctx context.Context, cfg Config) (*Store, error)
+state/redis [package redis] type Config struct
+state/redis [package redis] type Config struct field Addr string
+state/redis [package redis] type Config struct field Prefix string
+state/redis [package redis] type Config struct field TTL time.Duration
+state/redis [package redis] type Store struct
+state/statetest [package statetest] func Run(t *testing.T, sm state.StateManager, o Options)
+state/statetest [package statetest] type Options struct
+state/statetest [package statetest] type Options struct field Prefix string
+state/statetest [package statetest] type Options struct field TxIsolation bool
+state/statetest [package statetest] type Options struct field TxReadOwn bool
+state/statetest [package statetest] type Options struct field Watch bool
+streaming [package streaming] const Block
+streaming [package streaming] const DropNewest
+streaming [package streaming] const DropOldest
+streaming [package streaming] const FullJoin
+streaming [package streaming] const GlobalWindow
+streaming [package streaming] const InnerJoin
+streaming [package streaming] const LeftJoin
+streaming [package streaming] const RightJoin
+streaming [package streaming] const SessionWindow
+streaming [package streaming] const SlidingWindow
+streaming [package streaming] const Spill
+streaming [package streaming] const TumblingWindow
+streaming [package streaming] func (*StreamPipeline) Start(ctx context.Context) error
+streaming [package streaming] func (*StreamPipeline) Stop(ctx context.Context) error
+streaming [package streaming] type AggregateFunc func(ctx context.Context, window Window, elements []interface{}) (interface{}, error)
+streaming [package streaming] type BackpressureStrategy string
+streaming [package streaming] type CEPEngine interface method GetMatches(ctx context.Context, patternName string) ([][]interface{}, error)
+streaming [package streaming] type CEPEngine interface method Process(ctx context.Context, stream Stream) (Stream, error)
+streaming [package streaming] type CEPEngine interface method RegisterPattern(ctx context.Context, pattern *ComplexEventPattern) error
+streaming [package streaming] type CheckpointID string
+streaming [package streaming] type ComplexEventPattern struct
+streaming [package streaming] type ComplexEventPattern struct field Action PatternAction
+streaming [package streaming] type ComplexEventPattern struct field Conditions []PatternCondition
+streaming [package streaming] type ComplexEventPattern struct field Name string
+streaming [package streaming] type ComplexEventPattern struct field Within time.Duration
+streaming [package streaming] type FilterFunc func(ctx context.Context, element interface{}) (bool, error)
+streaming [package streaming] type FlatMapFunc func(ctx context.Context, element interface{}) ([]interface{}, error)
+streaming [package streaming] type JoinFunc func(ctx context.Context, left, right interface{}) (interface{}, error)
+streaming [package streaming] type JoinSpec struct
+streaming [package streaming] type JoinSpec struct field JoinFunc JoinFunc
+streaming [package streaming] type JoinSpec struct field LeftKeyExtractor KeyExtractorFunc
+streaming [package streaming] type JoinSpec struct field RightKeyExtractor KeyExtractorFunc
+streaming [package streaming] type JoinSpec struct field Type JoinType
+streaming [package streaming] type JoinSpec struct field Window WindowSpec
+streaming [package streaming] type JoinType string
+streaming [package streaming] type KeyExtractorFunc func(ctx context.Context, element interface{}) (string, error)
+streaming [package streaming] type LatencyMetrics struct
+streaming [package streaming] type LatencyMetrics struct field Max time.Duration
+streaming [package streaming] type LatencyMetrics struct field P50 time.Duration
+streaming [package streaming] type LatencyMetrics struct field P95 time.Duration
+streaming [package streaming] type LatencyMetrics struct field P99 time.Duration
+streaming [package streaming] type MapFunc func(ctx context.Context, element interface{}) (interface{}, error)
+streaming [package streaming] type PatternAction func(ctx context.Context, matchedElements []interface{}) error
+streaming [package streaming] type PatternCondition func(ctx context.Context, element interface{}) (bool, error)
+streaming [package streaming] type PipelineMetrics struct
+streaming [package streaming] type PipelineMetrics struct field BackpressureEvents int64
+streaming [package streaming] type PipelineMetrics struct field BytesProcessed int64
+streaming [package streaming] type PipelineMetrics struct field ElementsProcessed int64
+streaming [package streaming] type PipelineMetrics struct field ErrorsEncountered int64
+streaming [package streaming] type PipelineMetrics struct field LateElements int64
+streaming [package streaming] type PipelineMetrics struct field Latency LatencyMetrics
+streaming [package streaming] type PipelineMetrics struct field Throughput float64
+streaming [package streaming] type PipelineMetrics struct field WindowsFired int64
+streaming [package streaming] type ReduceFunc func(ctx context.Context, acc, element interface{}) (interface{}, error)
+streaming [package streaming] type Sink interface method Close(ctx context.Context) error
+streaming [package streaming] type Sink interface method Flush(ctx context.Context) error
+streaming [package streaming] type Sink interface method Write(ctx context.Context, element interface{}) error
+streaming [package streaming] type Sink interface method WriteBatch(ctx context.Context, elements []interface{}) error
+streaming [package streaming] type Source interface method Close(ctx context.Context) error
+streaming [package streaming] type Source interface method Metadata() SourceMetadata
+streaming [package streaming] type Source interface method Read(ctx context.Context) (interface{}, error)
+streaming [package streaming] type Source interface method ReadBatch(ctx context.Context, maxElements int) ([]interface{}, error)
+streaming [package streaming] type SourceMetadata struct
+streaming [package streaming] type SourceMetadata struct field Bounded bool
+streaming [package streaming] type SourceMetadata struct field EstimatedSize int64
+streaming [package streaming] type SourceMetadata struct field Location string
+streaming [package streaming] type SourceMetadata struct field Schema string
+streaming [package streaming] type SourceMetadata struct field Type string
+streaming [package streaming] type StateBackend interface method Checkpoint(ctx context.Context) (CheckpointID, error)
+streaming [package streaming] type StateBackend interface method Delete(ctx context.Context, key string) error
+streaming [package streaming] type StateBackend interface method Get(ctx context.Context, key string) (interface{}, error)
+streaming [package streaming] type StateBackend interface method Put(ctx context.Context, key string, value interface{}) error
+streaming [package streaming] type StateBackend interface method Restore(ctx context.Context, checkpointID CheckpointID) error
+streaming [package streaming] type Stream interface method Filter(ctx context.Context, fn FilterFunc) (Stream, error)
+streaming [package streaming] type Stream interface method FlatMap(ctx context.Context, fn FlatMapFunc) (Stream, error)
+streaming [package streaming] type Stream interface method Join(ctx context.Context, other Stream, spec JoinSpec) (Stream, error)
+streaming [package streaming] type Stream interface method Map(ctx context.Context, fn MapFunc) (Stream, error)
+streaming [package streaming] type Stream interface method Metadata() StreamMetadata
+streaming [package streaming] type Stream interface method Reduce(ctx context.Context, fn ReduceFunc) (interface{}, error)
+streaming [package streaming] type Stream interface method Sink(ctx context.Context, sink Sink) error
+streaming [package streaming] type Stream interface method ToChannel(ctx context.Context) (<-chan interface{}, error)
+streaming [package streaming] type Stream interface method Window(ctx context.Context, spec WindowSpec) (WindowedStream, error)
+streaming [package streaming] type StreamBuilder interface method AddSource(ctx context.Context, source Source) (Stream, error)
+streaming [package streaming] type StreamBuilder interface method Build(ctx context.Context) (*StreamPipeline, error)
+streaming [package streaming] type StreamBuilder interface method CreateStream(ctx context.Context, ch <-chan interface{}) (Stream, error)
+streaming [package streaming] type StreamConfig struct
+streaming [package streaming] type StreamConfig struct field BackpressureStrategy BackpressureStrategy
+streaming [package streaming] type StreamConfig struct field BufferSize int
+streaming [package streaming] type StreamConfig struct field CheckpointInterval time.Duration
+streaming [package streaming] type StreamConfig struct field Parallelism int
+streaming [package streaming] type StreamConfig struct field StateBackend StateBackend
+streaming [package streaming] type StreamConfig struct field WatermarkStrategy WatermarkStrategy
+streaming [package streaming] type StreamMetadata struct
+streaming [package streaming] type StreamMetadata struct field ID string
+streaming [package streaming] type StreamMetadata struct field Lag time.Duration
+streaming [package streaming] type StreamMetadata struct field Parallelism int
+streaming [package streaming] type StreamMetadata struct field Partitions int
+streaming [package streaming] type StreamMetadata struct field Schema string
+streaming [package streaming] type StreamMetadata struct field Source string
+streaming [package streaming] type StreamMetadata struct field Watermark time.Time
+streaming [package streaming] type StreamPipeline struct
+streaming [package streaming] type StreamPipeline struct field ID string
+streaming [package streaming] type StreamPipeline struct field Metrics *PipelineMetrics
+streaming [package streaming] type StreamPipeline struct field Sinks []Sink
+streaming [package streaming] type StreamPipeline struct field Sources []Source
+streaming [package streaming] type StreamPipeline struct field Started time.Time
+streaming [package streaming] type StreamPipeline struct field Status string
+streaming [package streaming] type StreamPipeline struct field Streams []Stream
+streaming [package streaming] type TimestampExtractorFunc func(ctx context.Context, element interface{}) (time.Time, error)
+streaming [package streaming] type Watermark struct
+streaming [package streaming] type Watermark struct field Metadata map[string]interface{}
+streaming [package streaming] type Watermark struct field Source string
+streaming [package streaming] type Watermark struct field Timestamp time.Time
+streaming [package streaming] type WatermarkStrategy interface method GenerateWatermark(ctx context.Context, timestamp time.Time) (time.Time, error)
+streaming [package streaming] type WatermarkStrategy interface method OnPeriodicEmit(ctx context.Context) (time.Time, error)
+streaming [package streaming] type Window struct
+streaming [package streaming] type Window struct field Count int64
+streaming [package streaming] type Window struct field End time.Time
+streaming [package streaming] type Window struct field Key string
+streaming [package streaming] type Window struct field Metadata map[string]interface{}
+streaming [package streaming] type Window struct field Start time.Time
+streaming [package streaming] type WindowSpec struct
+streaming [package streaming] type WindowSpec struct field AllowedLateness time.Duration
+streaming [package streaming] type WindowSpec struct field Gap time.Duration
+streaming [package streaming] type WindowSpec struct field Size time.Duration
+streaming [package streaming] type WindowSpec struct field Slide time.Duration
+streaming [package streaming] type WindowSpec struct field TimestampExtractor TimestampExtractorFunc
+streaming [package streaming] type WindowSpec struct field Type WindowType
+streaming [package streaming] type WindowType string
+streaming [package streaming] type WindowedStream interface method Aggregate(ctx context.Context, fn AggregateFunc) (Stream, error)
+streaming [package streaming] type WindowedStream interface method Count(ctx context.Context) (Stream, error)
+streaming [package streaming] type WindowedStream interface method GroupBy(ctx context.Context, keyExtractor KeyExtractorFunc) (Stream, error)
+streaming [package streaming] type WindowedStream interface method Max(ctx context.Context, keyExtractor KeyExtractorFunc) (Stream, error)
+streaming [package streaming] type WindowedStream interface method Min(ctx context.Context, keyExtractor KeyExtractorFunc) (Stream, error)
+streaming [package streaming] type WindowedStream interface method Sum(ctx context.Context, keyExtractor KeyExtractorFunc) (Stream, error)
+streaming/engine [package engine] func (*BusSink) Close(ctx context.Context) error
+streaming/engine [package engine] func (*BusSink) Flush(ctx context.Context) error
+streaming/engine [package engine] func (*BusSink) Write(ctx context.Context, v interface{}) error
+streaming/engine [package engine] func (*BusSink) WriteBatch(ctx context.Context, vs []interface{}) error
+streaming/engine [package engine] func (*BusSource) Close(ctx context.Context) error
+streaming/engine [package engine] func (*BusSource) Metadata() streaming.SourceMetadata
+streaming/engine [package engine] func (*BusSource) Read(ctx context.Context) (interface{}, error)
+streaming/engine [package engine] func (*BusSource) ReadBatch(ctx context.Context, max int) ([]interface{}, error)
+streaming/engine [package engine] func (*BusSource) WithCommit(offset func(m *messaging.Message) int64) *BusSource
+streaming/engine [package engine] func (*SliceSink) Close(ctx context.Context) error
+streaming/engine [package engine] func (*SliceSink) Flush(ctx context.Context) error
+streaming/engine [package engine] func (*SliceSink) Write(ctx context.Context, v interface{}) error
+streaming/engine [package engine] func (*SliceSink) WriteBatch(ctx context.Context, vs []interface{}) error
+streaming/engine [package engine] func (*Stream) Err() error
+streaming/engine [package engine] func (*Stream) Filter(ctx context.Context, fn streaming.FilterFunc) (streaming.Stream, error)
+streaming/engine [package engine] func (*Stream) FlatMap(ctx context.Context, fn streaming.FlatMapFunc) (streaming.Stream, error)
+streaming/engine [package engine] func (*Stream) Join(ctx context.Context, other streaming.Stream, spec streaming.JoinSpec) (streaming.Stream, error)
+streaming/engine [package engine] func (*Stream) Map(ctx context.Context, fn streaming.MapFunc) (streaming.Stream, error)
+streaming/engine [package engine] func (*Stream) Metadata() streaming.StreamMetadata
+streaming/engine [package engine] func (*Stream) Reduce(ctx context.Context, fn streaming.ReduceFunc) (interface{}, error)
+streaming/engine [package engine] func (*Stream) Sink(ctx context.Context, sink streaming.Sink) error
+streaming/engine [package engine] func (*Stream) Stats() *Metrics
+streaming/engine [package engine] func (*Stream) ToChannel(ctx context.Context) (<-chan interface{}, error)
+streaming/engine [package engine] func (*Stream) Window(ctx context.Context, spec streaming.WindowSpec) (streaming.WindowedStream, error)
+streaming/engine [package engine] func (*Windowed) Aggregate(ctx context.Context, fn streaming.AggregateFunc) (streaming.Stream, error)
+streaming/engine [package engine] func (*Windowed) Count(ctx context.Context) (streaming.Stream, error)
+streaming/engine [package engine] func (*Windowed) GroupBy(ctx context.Context, ex streaming.KeyExtractorFunc) (streaming.Stream, error)
+streaming/engine [package engine] func (*Windowed) Max(ctx context.Context, ex streaming.KeyExtractorFunc) (streaming.Stream, error)
+streaming/engine [package engine] func (*Windowed) Min(ctx context.Context, ex streaming.KeyExtractorFunc) (streaming.Stream, error)
+streaming/engine [package engine] func (*Windowed) Sum(ctx context.Context, ex streaming.KeyExtractorFunc) (streaming.Stream, error)
+streaming/engine [package engine] func FromChannel(ctx context.Context, ch <-chan interface{}) *Stream
+streaming/engine [package engine] func FromSource(ctx context.Context, src streaming.Source) *Stream
+streaming/engine [package engine] func NewBusSink(bus messaging.MessageBus, topic string) *BusSink
+streaming/engine [package engine] func NewBusSource(ctx context.Context, bus messaging.MessageBus, topic, group string) (*BusSource, error)
+streaming/engine [package engine] type BusSink struct
+streaming/engine [package engine] type BusSink struct field Batch int
+streaming/engine [package engine] type BusSink struct field Key func(v interface{}) string
+streaming/engine [package engine] type BusSource struct
+streaming/engine [package engine] type BusSource struct field CommitOffset func(m *messaging.Message) int64
+streaming/engine [package engine] type BusSource struct field Idle time.Duration
+streaming/engine [package engine] type Metrics struct
+streaming/engine [package engine] type Metrics struct field Errors atomic.Int64
+streaming/engine [package engine] type Metrics struct field LateElements atomic.Int64
+streaming/engine [package engine] type Metrics struct field Processed atomic.Int64
+streaming/engine [package engine] type Metrics struct field WindowsFired atomic.Int64
+streaming/engine [package engine] type SliceSink struct
+streaming/engine [package engine] type SliceSink struct field Items []interface{}
+streaming/engine [package engine] type Stream struct
+streaming/engine [package engine] type WindowResult struct
+streaming/engine [package engine] type WindowResult struct field Value interface{}
+streaming/engine [package engine] type WindowResult struct field Window streaming.Window
+streaming/engine [package engine] type Windowed struct
+streaming/engine [package engine] var ErrNotSupported
+streaming/flink [package flink] func (*Client) CancelJob(ctx context.Context, id string) error
+streaming/flink [package flink] func (*Client) ExecuteSQL(ctx context.Context, statements ...string) (*SQLResult, error)
+streaming/flink [package flink] func (*Client) Jobs(ctx context.Context) ([]Job, error)
+streaming/flink [package flink] func (*Client) Overview(ctx context.Context) (*Overview, error)
+streaming/flink [package flink] func TumblingWindowJob(brokers, inTopic, outTopic string, windowSec int) []string
+streaming/flink [package flink] type Client struct
+streaming/flink [package flink] type Client struct field HTTP *http.Client
+streaming/flink [package flink] type Client struct field JobManager string
+streaming/flink [package flink] type Client struct field SQLGateway string
+streaming/flink [package flink] type Job struct
+streaming/flink [package flink] type Job struct field ID string
+streaming/flink [package flink] type Job struct field Name string
+streaming/flink [package flink] type Job struct field State string
+streaming/flink [package flink] type Overview struct
+streaming/flink [package flink] type Overview struct field FlinkVersion string
+streaming/flink [package flink] type Overview struct field JobsFinished int
+streaming/flink [package flink] type Overview struct field JobsRunning int
+streaming/flink [package flink] type Overview struct field SlotsAvailable int
+streaming/flink [package flink] type Overview struct field SlotsTotal int
+streaming/flink [package flink] type Overview struct field TaskManagers int
+streaming/flink [package flink] type SQLResult struct
+streaming/flink [package flink] type SQLResult struct field Columns []string
+streaming/flink [package flink] type SQLResult struct field JobID string
+streaming/flink [package flink] type SQLResult struct field Rows [][]any

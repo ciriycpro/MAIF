@@ -1,0 +1,24 @@
+=== RUN   TestLLM_Complete
+    llm_test.go:85: model=deepseek-flash answer="ok" tokens=12 latency=970.251274ms
+    llm_test.go:87: models: [deepseek-flash deepseek-v4-pro]
+--- PASS: TestLLM_Complete (1.44s)
+=== RUN   TestLLM_CallLatency
+    llm_test.go:61: llm_call_short_prompt: n=40 p50=845.6 p95=1079.4 p99=1205.2 min=546.1 max=1205.2 ms errors=0 max_tokens=5, temperature=0, sequential
+--- PASS: TestLLM_CallLatency (34.81s)
+=== RUN   TestLLM_Timeout
+--- PASS: TestLLM_Timeout (0.02s)
+=== RUN   TestLLM_BadRequestNotRetried
+    llm_test.go:140: bad model → inference: bad request: HTTP 400: {"error":{"message":"The supported API model names are deepseek-flash, deepseek-v4-pro, but you passed maif-no-such-model. (request_id: ae13e9b7-0fe4-451a-a819-a52ad6eaffcb)","type":"invalid_request_error","param":null,"code":"invalid_request_error"}}
+--- PASS: TestLLM_BadRequestNotRetried (0.41s)
+=== RUN   TestLLM_Retry
+--- PASS: TestLLM_Retry (0.97s)
+=== RUN   TestLLM_CircuitBreaker
+--- PASS: TestLLM_CircuitBreaker (0.02s)
+=== RUN   TestLLM_AuctionBidder
+    llm_test.go:61: tender_with_llm_bidder_bid100ms: n=20 p50=100.7 p95=101.0 p99=101.2 min=100.2 max=101.2 ms errors=0 LLM bidder silent in 20/20 tenders, llm wins 0
+    llm_test.go:61: llm_bidder_call_until_cancel_bid100ms: n=20 p50=100.8 p95=101.1 p99=101.3 min=100.3 max=101.3 ms errors=0 LLM call is cancelled at the bid deadline
+    llm_test.go:61: tender_with_llm_bidder_bid10s: n=10 p50=741.9 p95=1282.2 p99=1282.2 min=595.2 max=1282.2 ms errors=0 LLM bidder silent in 0/10 tenders, llm wins 10
+    llm_test.go:61: llm_bidder_call_bid10s: n=10 p50=741.7 p95=1282.0 p99=1282.0 min=595.0 max=1282.0 ms errors=0 full LLM call (JSON bid, max_tokens=30)
+--- PASS: TestLLM_AuctionBidder (10.17s)
+PASS
+ok  	github.com/ciriycpro/maif/inference	48.849s

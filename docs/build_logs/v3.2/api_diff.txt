@@ -1,0 +1,65 @@
+### Удалено/изменено (есть в депонате, нет в maif)
+(пусто — сигнатуры депоната сохранены)
+
+### Удалено/изменено относительно v3 (feature/protocols-stack@70ea9c9)
+(пусто)
+
+### Добавлено в v3.2 относительно v3
+a2a [package a2a] const DefaultHeartbeatInterval
+a2a [package a2a] const DefaultHeartbeatTTL
+a2a [package a2a] const KindAward
+a2a [package a2a] const KindAwardAck
+a2a [package a2a] const KindHeartbeat
+a2a [package a2a] const KindHeartbeatAck
+a2a [package a2a] const KindPing
+a2a [package a2a] const KindPong
+a2a [package a2a] func (*AuctionTransport) KeepAlive(ctx context.Context, interval, timeout time.Duration, onResult func(agentID string, err error))
+a2a [package a2a] func (*AuctionTransport) NotifyAward(ctx context.Context, n *coordination.AwardNotice) error
+a2a [package a2a] func (*AuctionTransport) Participants() []string
+a2a [package a2a] func (*AuctionTransport) Ping(ctx context.Context, agentID string) error
+a2a [package a2a] func (*AuctionTransport) Warm(ctx context.Context) map[string]error
+a2a [package a2a] func (*Directory) Alive(agentID string) bool
+a2a [package a2a] func (*Directory) Heartbeat(agentID string) error
+a2a [package a2a] func (*Directory) HeartbeatAt(agentID string, at time.Time) error
+a2a [package a2a] func (*Directory) HeartbeatTTL() time.Duration
+a2a [package a2a] func (*Directory) LastSeen(agentID string) (time.Time, bool)
+a2a [package a2a] func (*Directory) SetHeartbeatTTL(ttl time.Duration)
+a2a [package a2a] func (*Server) Abort()
+a2a [package a2a] func NewParticipantExecutor(h coordination.BidHandler, award coordination.AwardHandler) a2asrv.AgentExecutor
+a2a [package a2a] func NewRegistryExecutor(d *Directory) a2asrv.AgentExecutor
+a2a [package a2a] func SendHeartbeat(ctx context.Context, registry *Client, agentID string) error
+a2a [package a2a] func StartHeartbeat(ctx context.Context, registry *Client, agentID string, interval time.Duration)
+a2a [package a2a] type AuctionTransport struct field RetryOnConnError bool
+a2a [package a2a] type ClientOptions struct field Dialer func(ctx context.Context, network, addr string) (net.Conn, error)
+a2a [package a2a] type ClientOptions struct field GRPCDialOptions []grpc.DialOption
+coordination [package coordination] const AuctionUnconfirmed
+coordination [package coordination] const DefaultAckTimeout
+coordination [package coordination] const DefaultFullCycleTimeout
+coordination [package coordination] const FallbackNextBest
+coordination [package coordination] const FallbackNoWinner
+coordination [package coordination] func (*AuctionBasedMechanism) SetLiveness(alive func(agentID string) bool)
+coordination [package coordination] func (*InProcTransport) NotifyAward(ctx context.Context, n *AwardNotice) error
+coordination [package coordination] func (*InProcTransport) RegisterAward(agentID string, h AwardHandler)
+coordination [package coordination] func (*SealedBidAuctioneer) AbandonAward(auctionID string) error
+coordination [package coordination] func (*SealedBidAuctioneer) ConfirmAward(auctionID string) error
+coordination [package coordination] func (*SealedBidAuctioneer) NextBest(auctionID string) (*Proposal, error)
+coordination [package coordination] func (*SealedBidAuctioneer) ReassignAward(ctx context.Context, auctionID string, next *Proposal) (*Agreement, error)
+coordination [package coordination] type AuctionConfig struct field AckTimeout time.Duration
+coordination [package coordination] type AuctionConfig struct field AwardFallback string
+coordination [package coordination] type AuctionConfig struct field FullCycleTimeout time.Duration
+coordination [package coordination] type AuctionReport struct field AckedAt time.Time
+coordination [package coordination] type AuctionReport struct field Declined []string
+coordination [package coordination] type AuctionReport struct field FirstAwardAt time.Time
+coordination [package coordination] type AwardHandler func(ctx context.Context, n *AwardNotice) error
+coordination [package coordination] type AwardNotice struct
+coordination [package coordination] type AwardNotice struct field AgentID string
+coordination [package coordination] type AwardNotice struct field Agreement *Agreement
+coordination [package coordination] type AwardNotice struct field AuctionID string
+coordination [package coordination] type AwardNotice struct field Deadline time.Time
+coordination [package coordination] type AwardNotice struct field Task *Task
+coordination [package coordination] type AwardNotice struct field TaskID string
+coordination [package coordination] type AwardNotifier interface method NotifyAward(ctx context.Context, n *AwardNotice) error
+coordination [package coordination] var ErrAlreadyConfirmed
+coordination [package coordination] var ErrAwardDeclined
+coordination [package coordination] var ErrAwardNotAcked
+coordination [package coordination] var ErrNotAwarded
