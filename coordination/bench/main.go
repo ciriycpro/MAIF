@@ -78,6 +78,15 @@ type result struct {
 	FullP99ms   float64 `json:"full_p99_ms"`
 	FullMaxms   float64 `json:"full_max_ms"`
 	FullOver200 int     `json:"full_over_200ms"`
+	// исходы по каждому тендеру (из отчёта аукциониста)
+	ConfirmedWithin200 int `json:"confirmed_within_200ms"` // победитель подтвердил, полный цикл ≤ 200 мс
+	ConfirmedOver200   int `json:"confirmed_over_200ms"`   // победитель подтвердил позже 200 мс
+	BidTimeouts        int `json:"bid_timeouts"`           // подтверждён, но хотя бы один участник не ответил до дедлайна ставки
+	BidErrors          int `json:"bid_errors"`             // подтверждён, но хотя бы один участник ответил ошибкой
+	Reassigned         int `json:"reassigned"`             // подтверждён после того, как прежний победитель не подтвердил приём
+	NoWinnerNoBids     int `json:"no_winner_no_bids"`      // без исполнителя: к дедлайну ставки нет ни одной годной ставки
+	NoWinnerNotAcked   int `json:"no_winner_not_acked"`    // без исполнителя: никто не подтвердил приём до дедлайна полного цикла
+	NoWinnerNoReport   int `json:"no_winner_other"`        // без исполнителя, причина не определена
 
 	MaxStartLagMs float64 `json:"max_start_lag_ms"`
 	P50StartLagMs float64 `json:"p50_start_lag_ms"`
@@ -235,6 +244,9 @@ type sample struct {
 	sel, full, lag time.Duration
 	hasSel         bool
 	status, winner string
+	// из отчёта аукциониста: молчавшие на ставке, ответившие ошибкой, не подтвердившие приём
+	silent, bidErr, declined int
+	noBids, hasReport        bool
 }
 
 // one — один тендер; латентности от scheduled.
@@ -262,6 +274,11 @@ func one(b *built, i int, scheduled time.Time, fresh *atomic.Int64) sample {
 		s.status = res.Status
 		if res.Status == "awarded" {
 			s.winner = res.Agreements[0].Participants[0]
+		}
+		s.noBids = res.Message == coordination.ErrNoBids.Error()
+		if rep, rerr := b.sa.Report(res.Message); rerr == nil && rep != nil {
+			s.hasReport = true
+			s.silent, s.bidErr, s.declined = len(rep.Silent), len(rep.Errors), len(rep.Declined)
 		}
 	}
 	return s
@@ -349,8 +366,30 @@ func summarize(r *result, samples []sample, best string) {
 			if s.winner != best {
 				r.WrongWinner++
 			}
+			if s.full > 200*time.Millisecond {
+				r.ConfirmedOver200++
+			} else {
+				r.ConfirmedWithin200++
+			}
+			if s.silent > 0 {
+				r.BidTimeouts++
+			}
+			if s.bidErr > 0 {
+				r.BidErrors++
+			}
+			if s.declined > 0 {
+				r.Reassigned++
+			}
 		case "no_winner":
 			r.NoWinner++
+			switch {
+			case s.noBids:
+				r.NoWinnerNoBids++
+			case s.hasReport:
+				r.NoWinnerNotAcked++
+			default:
+				r.NoWinnerNoReport++
+			}
 		default:
 			r.Failed++
 		}

@@ -68,6 +68,12 @@ type Report struct {
 	InferenceCalls   int64             `json:"inference_calls"`
 	HITLStates       []string          `json:"hitl_states"`
 	KafkaEvents      []string          `json:"kafka_events_read_committed"`
+	// Тела сообщений (v3.7): что именно ушло и что осталось в записи.
+	HITLRequestBody   json.RawMessage   `json:"hitl_request_envelope"`
+	HITLTaskStatusMsg json.RawMessage   `json:"hitl_input_required_message"`
+	HITLDecisionBody  map[string]any    `json:"hitl_decision_datapart"`
+	HITLStoredRecords []json.RawMessage `json:"hitl_stored_records"`
+	KafkaEventBodies  []json.RawMessage `json:"kafka_event_bodies"`
 	StatePrimary     map[string]any    `json:"state_primary"`
 	StateCache       map[string]any    `json:"state_cache"`
 	GraphBackend     string            `json:"graph_backend"`
@@ -245,7 +251,11 @@ func Run(ctx context.Context, cfg Config) (*Report, error) {
 		return nil, fmt.Errorf("hitl request: %v", err)
 	}
 	rep.HITLStates = append(rep.HITLStates, string(t1.Status.State))
-	dm := spec.NewMessageForTask(spec.MessageRoleUser, t1, spec.NewDataPart(map[string]any{"approver": "operator-1", "decision": "approve"}))
+	rep.HITLRequestBody, _ = json.Marshal(env)
+	rep.HITLTaskStatusMsg, _ = json.Marshal(t1.Status.Message)
+	rep.HITLDecisionBody = map[string]any{"approver": "operator-1", "decision": "approve",
+		"comments": "Согласовано: насос P-3 в режим 2, смена 2"}
+	dm := spec.NewMessageForTask(spec.MessageRoleUser, t1, spec.NewDataPart(rep.HITLDecisionBody))
 	r2, err := opc.Send(hctx, dm)
 	if err != nil {
 		return nil, err
@@ -253,6 +263,10 @@ func Run(ctx context.Context, cfg Config) (*Report, error) {
 	t2 := r2.(*spec.Task)
 	rep.HITLStates = append(rep.HITLStates, string(t2.Status.State))
 	sp.End()
+	for _, rec := range hitl.ApprovalHistory { // запись, которая осталась у HITL (в памяти процесса)
+		b, _ := json.Marshal(rec)
+		rep.HITLStoredRecords = append(rep.HITLStoredRecords, b)
+	}
 	if t2.Status.State != spec.TaskStateCompleted {
 		return rep, fmt.Errorf("hitl final state %s", t2.Status.State)
 	}
@@ -367,6 +381,7 @@ func Run(ctx context.Context, cfg Config) (*Report, error) {
 			var ev map[string]any
 			_ = json.Unmarshal(m.Value, &ev)
 			rep.KafkaEvents = append(rep.KafkaEvents, fmt.Sprint(ev["event"]))
+			rep.KafkaEventBodies = append(rep.KafkaEventBodies, json.RawMessage(append([]byte(nil), m.Value...)))
 		case <-time.After(20 * time.Second):
 			return rep, fmt.Errorf("kafka events: got %v", rep.KafkaEvents)
 		}

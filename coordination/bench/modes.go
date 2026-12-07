@@ -29,6 +29,11 @@ type coldSample struct {
 	ConnsReg    int64   `json:"conns_registration"`
 	ConnsTender int64   `json:"conns_tender"`
 	Fresh       bool    `json:"fresh_http_conn"`
+	Silent      int     `json:"silent"`
+	BidErr      int     `json:"bid_err"`
+	Declined    int     `json:"declined"`
+	NoBids      bool    `json:"no_bids"`
+	HasReport   bool    `json:"has_report"`
 }
 
 // coldOnce — новый процесс: участники и клиенты стартуют с нуля, сразу один тендер (S1).
@@ -45,7 +50,8 @@ func coldOnce(transport string, ack, full time.Duration, warm bool) {
 	var fresh atomic.Int64
 	s := one(b, 1, time.Now(), &fresh)
 	out := coldSample{RegMs: ms(reg), SelMs: ms(s.sel), FullMs: ms(s.full), Status: s.status, Winner: s.winner,
-		ConnsReg: c0, ConnsTender: a2aDials.Load() - c0, Fresh: fresh.Load() > 0}
+		ConnsReg: c0, ConnsTender: a2aDials.Load() - c0, Fresh: fresh.Load() > 0,
+		Silent: s.silent, BidErr: s.bidErr, Declined: s.declined, NoBids: s.noBids, HasReport: s.hasReport}
 	bs, _ := json.Marshal(out)
 	fmt.Println(string(bs))
 	b.stop()
@@ -75,7 +81,8 @@ func coldAll(transports []string, reps int, ack, full time.Duration) []result {
 					}
 				}
 				samples = append(samples, sample{sel: time.Duration(cs.SelMs * float64(time.Millisecond)), hasSel: cs.SelMs > 0,
-					full: time.Duration(cs.FullMs * float64(time.Millisecond)), status: cs.Status, winner: cs.Winner})
+					full: time.Duration(cs.FullMs * float64(time.Millisecond)), status: cs.Status, winner: cs.Winner,
+					silent: cs.Silent, bidErr: cs.BidErr, declined: cs.Declined, noBids: cs.NoBids, hasReport: cs.HasReport})
 				regs = append(regs, time.Duration(cs.RegMs*float64(time.Millisecond)))
 				connsReg += cs.ConnsReg
 				connsTender += cs.ConnsTender

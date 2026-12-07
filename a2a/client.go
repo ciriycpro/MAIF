@@ -24,7 +24,8 @@ import (
 type ClientOptions struct {
 	// Prefer — предпочтительный транспорт: JSONRPC (по умолчанию), GRPC, HTTP+JSON.
 	Prefer spec.TransportProtocol
-	// TLS — для https/gRPC-TLS (RootCAs стенда); nil — без TLS.
+	// TLS — для https/gRPC-TLS (RootCAs стенда); nil — без TLS. Для mTLS —
+	// Certificates с клиентским сертификатом.
 	TLS *tls.Config
 	// HTTPClient — свой http.Client (иначе создаётся с TLS и пулом соединений).
 	HTTPClient *http.Client
@@ -93,6 +94,7 @@ func NewClientFromCard(ctx context.Context, card *spec.AgentCard, opts ClientOpt
 		a2aclient.WithRESTTransport(hc),
 		a2agrpc.WithGRPCTransport(append([]grpc.DialOption{grpc.WithTransportCredentials(creds)}, opts.grpcDial()...)...),
 		a2aclient.WithConfig(a2aclient.Config{PreferredTransports: []spec.TransportProtocol{prefer}}),
+		a2aclient.WithCallInterceptors(traceInjector{}), // v0.3.3: traceparent из ctx
 	)
 	if err != nil {
 		return nil, err

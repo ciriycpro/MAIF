@@ -28,7 +28,7 @@ func NewEnvelopeExecutor(h EnvelopeHandler) a2asrv.AgentExecutor {
 				yield(nil, err)
 				return
 			}
-			out, err := h(ctx, in)
+			out, err := h(callContext(ctx, ec), in) // v0.3.3: трасса и личность вызывающего
 			if err != nil {
 				if !yield(spec.NewSubmittedTask(ec, ec.Message), nil) {
 					return
@@ -190,8 +190,12 @@ func (x *hitlExecutor) status(ec *a2asrv.ExecutorContext, reqID string) *spec.Ta
 func (x *hitlExecutor) Cancel(ctx context.Context, ec *a2asrv.ExecutorContext) iter.Seq2[spec.Event, error] {
 	return func(yield func(spec.Event, error) bool) {
 		if err := x.cfg.HITL.CancelApproval(ctx, string(ec.TaskID)); err != nil {
-			yield(nil, err)
-			return
+			// Повторная отмена: запрос уже отменён прежним вызовом CancelTask,
+			// задача должна получить тот же итог, а не ошибку.
+			if st, serr := x.cfg.HITL.GetApprovalStatus(string(ec.TaskID)); serr != nil || st != orchestration.StatusApprovalCanceled {
+				yield(nil, err)
+				return
+			}
 		}
 		yield(spec.NewStatusUpdateEvent(ec, spec.TaskStateCanceled, nil), nil)
 	}

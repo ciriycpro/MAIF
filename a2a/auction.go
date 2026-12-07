@@ -96,6 +96,26 @@ func fromNs(v int64) time.Time {
 	return time.Unix(0, v)
 }
 
+// ErrTypeMismatch — metadata maif.type не совпадает с data.kind.
+var ErrTypeMismatch = errors.New("a2a: maif.type does not match data.kind")
+
+// checkMetaType сверяет metadata["maif.type"] с типом из тела (v0.3.3).
+// Сообщение без maif.type (сторонний клиент A2A) допустимо: тип берётся
+// из data.kind; заданный, но другой maif.type — отказ.
+func checkMetaType(m *spec.Message, kind string) error {
+	if m == nil || m.Metadata == nil {
+		return nil
+	}
+	v, ok := m.Metadata[MetaType]
+	if !ok {
+		return nil
+	}
+	if s, _ := v.(string); s != kind {
+		return fmt.Errorf("%w: maif.type=%v, kind=%q", ErrTypeMismatch, v, kind)
+	}
+	return nil
+}
+
 func dataOf(m *spec.Message, dst any) error {
 	if m == nil {
 		return errors.New("a2a: nil message")
@@ -226,6 +246,9 @@ func (t *AuctionTransport) NotifyAward(ctx context.Context, n *coordination.Awar
 	if a.Kind != KindAwardAck {
 		return fmt.Errorf("a2a: unexpected reply kind %q", a.Kind)
 	}
+	if err := checkMetaType(reply, a.Kind); err != nil {
+		return err
+	}
 	if !a.Accepted {
 		return fmt.Errorf("%w: %s", coordination.ErrAwardDeclined, a.Reason)
 	}
@@ -247,7 +270,7 @@ func (t *AuctionTransport) Ping(ctx context.Context, agentID string) error {
 	}
 	reply, ok := res.(*spec.Message)
 	var k wireKind
-	if !ok || dataOf(reply, &k) != nil || k.Kind != KindPong {
+	if !ok || dataOf(reply, &k) != nil || k.Kind != KindPong || checkMetaType(reply, k.Kind) != nil {
 		return fmt.Errorf("a2a: participant %s: bad pong", agentID)
 	}
 	return nil
@@ -342,6 +365,9 @@ func (t *AuctionTransport) RequestBid(ctx context.Context, req *coordination.Bid
 	if b.Kind != KindBid {
 		return nil, fmt.Errorf("a2a: unexpected reply kind %q", b.Kind)
 	}
+	if err := checkMetaType(reply, b.Kind); err != nil {
+		return nil, err
+	}
 	if b.Empty {
 		return &coordination.Proposal{Empty: true}, nil
 	}
@@ -371,6 +397,11 @@ func NewParticipantExecutor(h coordination.BidHandler, award coordination.AwardH
 				yield(nil, fmt.Errorf("a2a: participant: %v", err))
 				return
 			}
+			if err := checkMetaType(ec.Message, k.Kind); err != nil {
+				yield(nil, fmt.Errorf("a2a: participant: %w", err))
+				return
+			}
+			ctx := callContext(ctx, ec) // трасса и личность вызывающего
 			reply := func(kind string, v any) {
 				m := spec.NewMessage(spec.MessageRoleAgent, spec.NewDataPart(JSONValue(v)))
 				m.ContextID = ec.ContextID

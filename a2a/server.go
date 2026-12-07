@@ -38,7 +38,9 @@ type ServerConfig struct {
 	Addr string
 	// GRPCAddr — адрес gRPC; пусто — gRPC не поднимается.
 	GRPCAddr string
-	// TLS — если задан, HTTP и gRPC работают по TLS.
+	// TLS — если задан, HTTP и gRPC работают по TLS. Для mTLS задайте
+	// ClientAuth: tls.RequireAndVerifyClientCert и ClientCAs — личность
+	// вызывающего доступна обработчику через PeerFromContext.
 	TLS *tls.Config
 	// HandlerOptions — дополнительные опции a2asrv.NewHandler.
 	HandlerOptions []a2asrv.RequestHandlerOption
@@ -111,13 +113,15 @@ func NewServer(cfg ServerConfig) (*Server, error) {
 	}
 	s.card, s.maifCard = sc, &card
 
-	s.handler = a2asrv.NewHandler(cfg.Executor, cfg.HandlerOptions...)
+	// v0.3.3: личность вызывающего из проверенного клиентского сертификата
+	hopts := append([]a2asrv.RequestHandlerOption{a2asrv.WithCallInterceptors(peerInterceptor{})}, cfg.HandlerOptions...)
+	s.handler = a2asrv.NewHandler(cfg.Executor, hopts...)
 	mux := http.NewServeMux()
 	mux.Handle(PathJSONRPC, a2asrv.NewJSONRPCHandler(s.handler))
 	mux.Handle(PathJSONRPCv0, a2av0.NewJSONRPCHandler(s.handler))
 	mux.Handle(PathREST+"/", http.StripPrefix(PathREST, a2asrv.NewRESTHandler(s.handler)))
 	mux.Handle(a2asrv.WellKnownAgentCardPath, a2asrv.NewStaticAgentCardHandler(sc))
-	s.httpSrv = &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	s.httpSrv = &http.Server{Handler: withHTTPPeer(mux), ReadHeaderTimeout: 5 * time.Second}
 	if cfg.TLS != nil {
 		s.httpSrv.TLSConfig = cfg.TLS.Clone() // до запуска горутины: без гонки с gRPC ниже
 	}

@@ -1,0 +1,356 @@
+=== RUN   TestMapping_EnvelopeRoundTrip
+--- PASS: TestMapping_EnvelopeRoundTrip (0.00s)
+=== RUN   TestMapping_States
+--- PASS: TestMapping_States (0.00s)
+=== RUN   TestCard_WellKnownAndDiscovery
+--- PASS: TestCard_WellKnownAndDiscovery (0.01s)
+=== RUN   TestClientServer_JSONRPC_GRPC_REST
+=== RUN   TestClientServer_JSONRPC_GRPC_REST/JSONRPC
+=== RUN   TestClientServer_JSONRPC_GRPC_REST/GRPC
+=== RUN   TestClientServer_JSONRPC_GRPC_REST/HTTP+JSON
+--- PASS: TestClientServer_JSONRPC_GRPC_REST (0.03s)
+    --- PASS: TestClientServer_JSONRPC_GRPC_REST/JSONRPC (0.01s)
+    --- PASS: TestClientServer_JSONRPC_GRPC_REST/GRPC (0.01s)
+    --- PASS: TestClientServer_JSONRPC_GRPC_REST/HTTP+JSON (0.01s)
+=== RUN   TestClientServer_TLS
+2026/12/07 23:13:13 http: TLS handshake error from 127.0.0.1:51454: remote error: tls: bad certificate
+--- PASS: TestClientServer_TLS (0.27s)
+=== RUN   TestStreaming_SSE_and_GRPC
+--- PASS: TestStreaming_SSE_and_GRPC (0.05s)
+=== RUN   TestHITL_InputRequired
+--- PASS: TestHITL_InputRequired (0.19s)
+=== RUN   TestHITL_CancelTask
+    a2a_test.go:406: repeated CancelTask: state=TASK_STATE_CANCELED err=<nil>
+--- PASS: TestHITL_CancelTask (0.03s)
+=== RUN   TestHITL_CancelAlreadyCanceled
+--- PASS: TestHITL_CancelAlreadyCanceled (0.02s)
+=== RUN   TestConformance_V1_JSONRPC
+--- PASS: TestConformance_V1_JSONRPC (0.03s)
+=== RUN   TestConformance_V03_JSONSchema
+--- PASS: TestConformance_V03_JSONSchema (0.08s)
+=== RUN   TestClientServer_Concurrent
+--- PASS: TestClientServer_Concurrent (0.19s)
+=== RUN   TestAuctionOverA2A
+=== RUN   TestAuctionOverA2A/jsonrpc
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-6310-7189-8043-82ecf056f5f4 a2a.task_id="" a2a.context_id=27fc4233-581b-48ce-a1f6-5122e735d895 a2a.request_id=dda992b2-033f-4eef-8370-474f5fb4a8d6 a2a.cause="context deadline exceeded"
+2026/12/07 23:13:14 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-6310-7189-8043-82ecf056f5f4 a2a.task_id="" a2a.context_id=27fc4233-581b-48ce-a1f6-5122e735d895 a2a.request_id=dda992b2-033f-4eef-8370-474f5fb4a8d6
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-6377-7c82-8249-3ff2df789383 a2a.task_id="" a2a.context_id=8fa17395-59ff-4491-8b4a-7102b01b88bc a2a.request_id=88e6d424-49a5-480e-92cc-63b8140e9ef9 a2a.cause="context deadline exceeded"
+2026/12/07 23:13:14 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-6377-7c82-8249-3ff2df789383 a2a.task_id="" a2a.context_id=8fa17395-59ff-4491-8b4a-7102b01b88bc a2a.request_id=88e6d424-49a5-480e-92cc-63b8140e9ef9
+=== RUN   TestAuctionOverA2A/grpc
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-63ed-731b-b28b-b6382fe9f06e a2a.task_id="" a2a.context_id=84d05e08-dcad-40a0-8416-47b2b5e5676a a2a.request_id=fdec3973-a8a0-40ae-81b5-857fa4c5bab2 a2a.cause="context deadline exceeded"
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-6451-7983-b358-dbe7ceeac377 a2a.task_id="" a2a.context_id=c656fc8a-109d-4018-91df-a97602e9ee35 a2a.request_id=ec803950-ad19-4f68-95f2-60f23ed79bc0 a2a.cause="context deadline exceeded"
+=== RUN   TestAuctionOverA2A/jsonrpc-tls
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-64f1-72d7-82e5-d11767957f75 a2a.task_id="" a2a.context_id=268c16f5-de7e-4b84-bb9d-6c02159bdd00 a2a.request_id=68cbc6c0-b073-4159-84a8-3194a98c8672 a2a.cause="context deadline exceeded"
+2026/12/07 23:13:14 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-64f1-72d7-82e5-d11767957f75 a2a.task_id="" a2a.context_id=268c16f5-de7e-4b84-bb9d-6c02159bdd00 a2a.request_id=68cbc6c0-b073-4159-84a8-3194a98c8672
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-6556-7d5b-ac56-a547fc2b0a78 a2a.task_id="" a2a.context_id=0e61c50c-c468-4f51-a43d-1309550a0cac a2a.request_id=91cc95d1-f892-4688-9525-8384355d2c0f a2a.cause="context deadline exceeded"
+2026/12/07 23:13:14 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-6556-7d5b-ac56-a547fc2b0a78 a2a.task_id="" a2a.context_id=0e61c50c-c468-4f51-a43d-1309550a0cac a2a.request_id=91cc95d1-f892-4688-9525-8384355d2c0f
+=== RUN   TestAuctionOverA2A/grpc-tls
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-65eb-7381-b9b1-c9f8de811c6e a2a.task_id="" a2a.context_id=f23fadd2-ad45-461c-95a8-960e724b2355 a2a.request_id=72a3b538-147d-4155-86fe-2abd17e9d7c0 a2a.cause="context deadline exceeded"
+2026/12/07 23:13:14 WARN agent execution failed a2a.message_id=01a252c8-664f-7b8a-b1b7-7e128c91096d a2a.task_id="" a2a.context_id=fef357fa-a88e-496d-b7dd-be6ac18beca4 a2a.request_id=b7c8afca-f3ad-4ee8-82bc-e7deb87e846d a2a.cause="context deadline exceeded"
+--- PASS: TestAuctionOverA2A (0.95s)
+    --- PASS: TestAuctionOverA2A/jsonrpc (0.22s)
+    --- PASS: TestAuctionOverA2A/grpc (0.22s)
+    --- PASS: TestAuctionOverA2A/jsonrpc-tls (0.26s)
+    --- PASS: TestAuctionOverA2A/grpc-tls (0.25s)
+=== RUN   TestAuctionOverA2A_WithMCP
+--- PASS: TestAuctionOverA2A_WithMCP (0.09s)
+=== RUN   TestTraceparentReachesHandlers
+=== RUN   TestTraceparentReachesHandlers/JSONRPC
+=== RUN   TestTraceparentReachesHandlers/GRPC
+--- PASS: TestTraceparentReachesHandlers (0.03s)
+    --- PASS: TestTraceparentReachesHandlers/JSONRPC (0.01s)
+    --- PASS: TestTraceparentReachesHandlers/GRPC (0.01s)
+=== RUN   TestMTLSPeerIdentity
+=== RUN   TestMTLSPeerIdentity/JSONRPC
+2026/12/07 23:13:15 WARN agent execution failed a2a.message_id=01a252c8-6756-77ba-849a-669732946f8f a2a.task_id="" a2a.context_id=au-1 a2a.request_id=484662b3-d7f9-4850-9ad4-666b4ba1ccbb a2a.cause=forbidden
+2026/12/07 23:13:15 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-6756-77ba-849a-669732946f8f a2a.task_id="" a2a.context_id=au-1 a2a.request_id=484662b3-d7f9-4850-9ad4-666b4ba1ccbb
+2026/12/07 23:13:15 http: TLS handshake error from 127.0.0.1:49402: tls: client didn't provide a certificate
+=== RUN   TestMTLSPeerIdentity/GRPC
+2026/12/07 23:13:15 WARN agent execution failed a2a.message_id=01a252c8-6796-7136-952e-4c213e3f0921 a2a.task_id="" a2a.context_id=au-1 a2a.request_id=15df204c-8426-4341-931e-a201f3e99e8e a2a.cause=forbidden
+2026/12/07 23:13:15 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-6796-7136-952e-4c213e3f0921 a2a.task_id="" a2a.context_id=au-1 a2a.request_id=15df204c-8426-4341-931e-a201f3e99e8e
+2026/12/07 23:13:15 http: TLS handshake error from 127.0.0.1:51490: tls: client didn't provide a certificate
+--- PASS: TestMTLSPeerIdentity (0.13s)
+    --- PASS: TestMTLSPeerIdentity/JSONRPC (0.06s)
+    --- PASS: TestMTLSPeerIdentity/GRPC (0.06s)
+=== RUN   TestNoPeerWithoutClientCert
+--- PASS: TestNoPeerWithoutClientCert (0.01s)
+=== RUN   TestMetaTypeChecked
+=== RUN   TestMetaTypeChecked/JSONRPC
+2026/12/07 23:13:15 WARN agent execution failed a2a.message_id=01a252c8-67b8-712f-bf3a-3ef641e258af a2a.task_id="" a2a.context_id="" a2a.request_id=a88f0ead-836e-4cb4-8da8-6a03d34ba494 a2a.cause="a2a: participant: a2a: maif.type does not match data.kind: maif.type=maif.ping, kind=\"maif.call_for_bids\""
+2026/12/07 23:13:15 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-67b8-712f-bf3a-3ef641e258af a2a.task_id="" a2a.context_id="" a2a.request_id=a88f0ead-836e-4cb4-8da8-6a03d34ba494
+=== RUN   TestMetaTypeChecked/GRPC
+2026/12/07 23:13:15 WARN agent execution failed a2a.message_id=01a252c8-67c0-785e-9241-9c8f3d3541bf a2a.task_id="" a2a.context_id="" a2a.request_id=6368b0b5-9b11-4fcf-8e85-cff6dfd6eef4 a2a.cause="a2a: participant: a2a: maif.type does not match data.kind: maif.type=maif.ping, kind=\"maif.call_for_bids\""
+2026/12/07 23:13:15 INFO local subscription queue closed, falling back to promise a2a.message_id=01a252c8-67c0-785e-9241-9c8f3d3541bf a2a.task_id="" a2a.context_id="" a2a.request_id=6368b0b5-9b11-4fcf-8e85-cff6dfd6eef4
+--- PASS: TestMetaTypeChecked (0.02s)
+    --- PASS: TestMetaTypeChecked/JSONRPC (0.01s)
+    --- PASS: TestMetaTypeChecked/GRPC (0.01s)
+=== RUN   TestFullCycleOverA2A
+=== RUN   TestFullCycleOverA2A/jsonrpc
+=== RUN   TestFullCycleOverA2A/grpc
+=== RUN   TestFullCycleOverA2A/jsonrpc-tls
+=== RUN   TestFullCycleOverA2A/grpc-tls
+--- PASS: TestFullCycleOverA2A (0.37s)
+    --- PASS: TestFullCycleOverA2A/jsonrpc (0.06s)
+    --- PASS: TestFullCycleOverA2A/grpc (0.07s)
+    --- PASS: TestFullCycleOverA2A/jsonrpc-tls (0.12s)
+    --- PASS: TestFullCycleOverA2A/grpc-tls (0.12s)
+=== RUN   TestPingWarm
+--- PASS: TestPingWarm (0.01s)
+=== RUN   TestHeartbeatFilter
+2026/12/07 23:13:15 WARN agent execution failed a2a.message_id=01a252c8-6a50-76c4-91a0-26a2d2a14dde a2a.task_id="" a2a.context_id=3cbaadde-1dc3-43c5-91c1-b6df36961572 a2a.request_id=9910244b-7805-467f-b4af-2e8c202eb891 a2a.cause="context deadline exceeded"
+--- PASS: TestHeartbeatFilter (0.57s)
+PASS
+ok  	github.com/ciriycpro/maif/a2a	4.157s
+=== RUN   TestRegression10_DependencyInjection
+--- PASS: TestRegression10_DependencyInjection (0.00s)
+=== RUN   TestRegression01_HealthCheckDeadlock
+--- PASS: TestRegression01_HealthCheckDeadlock (0.00s)
+=== RUN   TestRegression01b_LastActiveRace
+--- PASS: TestRegression01b_LastActiveRace (0.00s)
+=== RUN   TestRegression12_StopNotStartedHangs
+--- PASS: TestRegression12_StopNotStartedHangs (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/agent	1.025s
+?   	github.com/ciriycpro/maif/cmd/maif-e2e	[no test files]
+?   	github.com/ciriycpro/maif/cmd/maif-example	[no test files]
+?   	github.com/ciriycpro/maif/cmd/maif-mcp	[no test files]
+=== RUN   TestAuction_AllRespond
+--- PASS: TestAuction_AllRespond (0.00s)
+=== RUN   TestAuction_OneSilent
+--- PASS: TestAuction_OneSilent (0.10s)
+=== RUN   TestAuction_AllSilent
+--- PASS: TestAuction_AllSilent (0.10s)
+=== RUN   TestAuction_EmptyBids
+=== RUN   TestAuction_EmptyBids/all_empty
+=== RUN   TestAuction_EmptyBids/mixed
+--- PASS: TestAuction_EmptyBids (0.01s)
+    --- PASS: TestAuction_EmptyBids/all_empty (0.01s)
+    --- PASS: TestAuction_EmptyBids/mixed (0.00s)
+=== RUN   TestAuction_EqualBids
+--- PASS: TestAuction_EqualBids (0.01s)
+=== RUN   TestAuction_ContextCancel
+--- PASS: TestAuction_ContextCancel (0.01s)
+=== RUN   TestAuction_RepeatedAward
+--- PASS: TestAuction_RepeatedAward (0.00s)
+=== RUN   TestAuction_ParallelTenders
+--- PASS: TestAuction_ParallelTenders (0.04s)
+=== RUN   TestAuction_TenderDeadline
+--- PASS: TestAuction_TenderDeadline (0.08s)
+=== RUN   TestAuction_InvalidWinner
+--- PASS: TestAuction_InvalidWinner (0.00s)
+=== RUN   TestAuction_TaskConstraints
+--- PASS: TestAuction_TaskConstraints (0.00s)
+=== RUN   TestAuction_Eligibility
+--- PASS: TestAuction_Eligibility (0.00s)
+=== RUN   TestAuction_ParticipantError
+--- PASS: TestAuction_ParticipantError (0.00s)
+=== RUN   TestAuction_ErrorAtDeadlineIsSilent
+--- PASS: TestAuction_ErrorAtDeadlineIsSilent (0.61s)
+=== RUN   TestAuction_LateBidIgnored
+--- PASS: TestAuction_LateBidIgnored (0.03s)
+=== RUN   TestAuction_ConfigurableDeadlinesAndCriterion
+--- PASS: TestAuction_ConfigurableDeadlinesAndCriterion (0.04s)
+=== RUN   TestAuction_AllocateTasks
+--- PASS: TestAuction_AllocateTasks (0.00s)
+=== RUN   TestAuction_NotSupportedAndType
+--- PASS: TestAuction_NotSupportedAndType (0.00s)
+=== RUN   TestAuction_SweepClosed
+--- PASS: TestAuction_SweepClosed (0.03s)
+=== RUN   TestAuction_GRPC
+--- PASS: TestAuction_GRPC (0.22s)
+=== RUN   TestFullCycleWinnerAcks
+--- PASS: TestFullCycleWinnerAcks (0.00s)
+=== RUN   TestFullCycleSilentWinnerFallsBackToNext
+--- PASS: TestFullCycleSilentWinnerFallsBackToNext (0.03s)
+=== RUN   TestFullCycleNobodyAcksWithinDeadline
+--- PASS: TestFullCycleNobodyAcksWithinDeadline (0.10s)
+=== RUN   TestFullCycleFallbackNoWinner
+--- PASS: TestFullCycleFallbackNoWinner (0.02s)
+=== RUN   TestFullCycleSilentBidderSlowAck
+--- PASS: TestFullCycleSilentBidderSlowAck (0.13s)
+=== RUN   TestFullCycleOffKeepsV3
+--- PASS: TestFullCycleOffKeepsV3 (0.00s)
+=== RUN   TestLivenessFilter
+--- PASS: TestLivenessFilter (0.10s)
+PASS
+ok  	github.com/ciriycpro/maif/coordination	2.692s
+?   	github.com/ciriycpro/maif/coordination/bench	[no test files]
+=== RUN   TestEndToEnd
+    e2e_test.go:15: MAIF_KAFKA_BROKERS / MAIF_PG_DSN / MAIF_REDIS_ADDR not set
+--- SKIP: TestEndToEnd (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/e2e	1.048s
+=== RUN   TestExampleRuns
+    example_test.go:29: task T-001 ("pump schedule") -> analyzer-1 (amount 17), auction 412µs, bids=[researcher-1 analyzer-1] empty=[reporter-1] silent=[]
+        approved by operator; A2A envelope 332 bytes
+        
+--- PASS: TestExampleRuns (0.02s)
+PASS
+ok  	github.com/ciriycpro/maif/example	1.042s
+=== RUN   TestOpenAI_Mock
+--- PASS: TestOpenAI_Mock (0.02s)
+=== RUN   TestOpenAI_TimeoutAndBreaker
+--- PASS: TestOpenAI_TimeoutAndBreaker (0.10s)
+=== RUN   TestFromEnv
+--- PASS: TestFromEnv (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/inference	1.137s
+?   	github.com/ciriycpro/maif/internal/tlsutil	[no test files]
+=== RUN   TestClientServer_ToolsListAndCall
+    mcp_test.go:49: negotiated MCP protocol version 2026-07-28
+--- PASS: TestClientServer_ToolsListAndCall (0.05s)
+=== RUN   TestIdempotencyMeta
+--- PASS: TestIdempotencyMeta (0.08s)
+=== RUN   TestErrorsAndTimeouts
+--- PASS: TestErrorsAndTimeouts (0.53s)
+=== RUN   TestPrefetcher_TimerAndEvent
+--- PASS: TestPrefetcher_TimerAndEvent (0.21s)
+=== RUN   TestThirdPartyClient_mcpgo
+    thirdparty_test.go:33: third-party client: requested 2026-07-28, server negotiated 2026-07-28, server maif-core-tools 0.3.0
+--- PASS: TestThirdPartyClient_mcpgo (0.04s)
+PASS
+ok  	github.com/ciriycpro/maif/mcp	1.963s
+=== RUN   TestKafkaIntegration
+    kafka_integration_test.go:18: MAIF_KAFKA_BROKERS not set
+--- SKIP: TestKafkaIntegration (0.00s)
+=== RUN   TestKafka_Transactions
+    kafka_tx_test.go:17: MAIF_KAFKA_BROKERS not set
+--- SKIP: TestKafka_Transactions (0.00s)
+=== RUN   TestRegression11_ConnectFails
+%3|1796685196.468|FAIL|maif-test#producer-1| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796685196.572|FAIL|rdkafka#producer-2| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+--- PASS: TestRegression11_ConnectFails (0.31s)
+=== RUN   TestRegression12_SubscribeAndUnsubscribe
+%3|1796685196.776|FAIL|maif-test#producer-3| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+%3|1796685196.799|FAIL|maif-test#consumer-4| [thrd:127.0.0.1:1/bootstrap]: 127.0.0.1:1/bootstrap: Connect to ipv4#127.0.0.1:1 failed: Connection refused (after 0ms in state CONNECT)
+--- PASS: TestRegression12_SubscribeAndUnsubscribe (0.12s)
+=== RUN   TestRegression03_GetOffsetNotImplemented
+--- PASS: TestRegression03_GetOffsetNotImplemented (0.00s)
+=== RUN   TestRegression02_ConsumeDropsWhenChannelFull
+--- PASS: TestRegression02_ConsumeDropsWhenChannelFull (0.20s)
+=== RUN   TestRegression14_NonKafkaErrorPanics
+--- PASS: TestRegression14_NonKafkaErrorPanics (0.05s)
+=== RUN   TestRegression15_AdminBeforeConnectPanics
+--- PASS: TestRegression15_AdminBeforeConnectPanics (0.00s)
+=== RUN   TestKafka_Contract
+    kafka_contract_test.go:18: MAIF_KAFKA_BROKERS not set
+--- SKIP: TestKafka_Contract (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/messaging	1.699s
+?   	github.com/ciriycpro/maif/messaging/bustest	[no test files]
+=== RUN   TestNATS_Contract
+--- PASS: TestNATS_Contract (0.69s)
+PASS
+ok  	github.com/ciriycpro/maif/messaging/nats	1.711s
+=== RUN   TestRabbitMQ_Contract
+    rabbitmq_test.go:16: MAIF_AMQP_URL not set
+--- SKIP: TestRabbitMQ_Contract (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/messaging/rabbitmq	1.013s
+=== RUN   TestPrometheusEndpoint
+--- PASS: TestPrometheusEndpoint (0.04s)
+PASS
+ok  	github.com/ciriycpro/maif/metrics	1.060s
+=== RUN   TestRegression04_RetryIgnoresMaxRetries
+--- PASS: TestRegression04_RetryIgnoresMaxRetries (0.00s)
+=== RUN   TestRegression05_ZeroTimeoutImmediateDeadline
+--- PASS: TestRegression05_ZeroTimeoutImmediateDeadline (0.00s)
+=== RUN   TestRegression06_ExpiredBecomesRejected
+--- PASS: TestRegression06_ExpiredBecomesRejected (0.20s)
+=== RUN   TestRegression06b_CanceledBecomesRejected
+--- PASS: TestRegression06b_CanceledBecomesRejected (0.00s)
+=== RUN   TestRegression06c_EscalationIsEmpty
+--- PASS: TestRegression06c_EscalationIsEmpty (0.20s)
+=== RUN   TestRegression07_WaitForApprovalRace
+    regression_test.go:160: WaitForApproval returned 654.413µs after approval
+--- PASS: TestRegression07_WaitForApprovalRace (1.20s)
+PASS
+ok  	github.com/ciriycpro/maif/orchestration	2.618s
+=== RUN   TestCollector_Jaeger
+    collectors_integration_test.go:68: MAIF_JAEGER_OTLP / MAIF_JAEGER_QUERY not set
+--- SKIP: TestCollector_Jaeger (0.00s)
+=== RUN   TestCollector_Tempo
+    collectors_integration_test.go:80: MAIF_TEMPO_OTLP_HTTP / MAIF_TEMPO_QUERY not set
+--- SKIP: TestCollector_Tempo (0.00s)
+=== RUN   TestCollector_Zipkin
+    collectors_integration_test.go:92: MAIF_ZIPKIN_URL not set
+--- SKIP: TestCollector_Zipkin (0.00s)
+=== RUN   TestRegression09_ExporterIsNoop_OTLPHTTP
+--- PASS: TestRegression09_ExporterIsNoop_OTLPHTTP (0.01s)
+=== RUN   TestRegression09_ExporterIsNoop_Zipkin
+--- PASS: TestRegression09_ExporterIsNoop_Zipkin (0.00s)
+=== RUN   TestRegression09_UnknownExporterAccepted
+--- PASS: TestRegression09_UnknownExporterAccepted (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/otel	1.035s
+=== RUN   TestRegression08a_MetricsRace
+--- PASS: TestRegression08a_MetricsRace (0.01s)
+=== RUN   TestRegression08b_HalfOpenAdmitsUnlimited
+--- PASS: TestRegression08b_HalfOpenAdmitsUnlimited (0.08s)
+=== RUN   TestRegression08c_ConsecutiveFailuresGatedByVolume
+--- PASS: TestRegression08c_ConsecutiveFailuresGatedByVolume (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/resilience	1.106s
+?   	github.com/ciriycpro/maif/rules	[no test files]
+=== RUN   TestKIEReal_Setpoint
+    drools_integration_test.go:18: MAIF_KIE_URL not set
+--- SKIP: TestKIEReal_Setpoint (0.00s)
+=== RUN   TestDrools_KIEMock
+--- PASS: TestDrools_KIEMock (0.01s)
+PASS
+ok  	github.com/ciriycpro/maif/rules/drools	1.021s
+=== RUN   TestOPA_Policy
+--- PASS: TestOPA_Policy (0.01s)
+PASS
+ok  	github.com/ciriycpro/maif/rules/opa	1.035s
+=== RUN   TestMemory_Contract
+--- PASS: TestMemory_Contract (0.00s)
+=== RUN   TestMultiBackend_WriteThroughCacheAside
+--- PASS: TestMultiBackend_WriteThroughCacheAside (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/state	1.017s
+=== RUN   TestMongo_Contract
+    mongo_test.go:16: MAIF_MONGO_URI not set
+--- SKIP: TestMongo_Contract (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/state/mongo	1.022s
+=== RUN   TestNeo4j_Contract
+    neo4j_test.go:17: MAIF_NEO4J_URI not set
+--- SKIP: TestNeo4j_Contract (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/state/neo4j	1.025s
+=== RUN   TestPostgres_Contract
+    postgres_test.go:16: MAIF_PG_DSN not set
+--- SKIP: TestPostgres_Contract (0.00s)
+=== RUN   TestMultiBackend_PostgresRedis
+    postgres_test.go:32: MAIF_PG_DSN / MAIF_REDIS_ADDR not set
+--- SKIP: TestMultiBackend_PostgresRedis (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/state/postgres	1.016s
+=== RUN   TestRedis_Contract
+    redis_test.go:16: MAIF_REDIS_ADDR not set
+--- SKIP: TestRedis_Contract (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/state/redis	1.017s
+?   	github.com/ciriycpro/maif/state/statetest	[no test files]
+?   	github.com/ciriycpro/maif/streaming	[no test files]
+=== RUN   TestMapFilterReduce
+--- PASS: TestMapFilterReduce (0.00s)
+=== RUN   TestTumblingCountSumGroupBy
+--- PASS: TestTumblingCountSumGroupBy (0.00s)
+=== RUN   TestSlidingSessionLateness
+--- PASS: TestSlidingSessionLateness (0.00s)
+=== RUN   TestJoinAndSink
+--- PASS: TestJoinAndSink (0.00s)
+=== RUN   TestKafkaStreamsEquivalent
+    kafka_test.go:22: MAIF_KAFKA_BROKERS not set
+--- SKIP: TestKafkaStreamsEquivalent (0.00s)
+PASS
+ok  	github.com/ciriycpro/maif/streaming/engine	1.014s
+=== RUN   TestFlinkReal_TumblingWindowOverKafka
+    flink_integration_test.go:92: MAIF_FLINK_JM / MAIF_FLINK_GW / MAIF_KAFKA_BROKERS not set
+--- SKIP: TestFlinkReal_TumblingWindowOverKafka (0.00s)
+=== RUN   TestFlinkClient_Mock
+--- PASS: TestFlinkClient_Mock (0.01s)
+PASS
+ok  	github.com/ciriycpro/maif/streaming/flink	1.023s

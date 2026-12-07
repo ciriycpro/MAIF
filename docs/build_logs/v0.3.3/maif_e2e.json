@@ -1,0 +1,205 @@
+{
+  "discovered_agents": [
+    "pump-agent-1",
+    "pump-agent-2",
+    "pump-agent-3",
+    "operator-desk"
+  ],
+  "policy_allowed": true,
+  "winner": "pump-agent-2",
+  "winning_amount": 11,
+  "bids": [
+    "pump-agent-1",
+    "pump-agent-2",
+    "pump-agent-3"
+  ],
+  "tender_ms": 10.964,
+  "mcp_calls": {
+    "maif.bid.estimate": 3,
+    "maif.inference.complete": 3
+  },
+  "inference_calls": 3,
+  "hitl_states": [
+    "TASK_STATE_INPUT_REQUIRED",
+    "TASK_STATE_COMPLETED"
+  ],
+  "kafka_events_read_committed": [
+    "tender_awarded",
+    "assignment_approved"
+  ],
+  "hitl_request_envelope": {
+    "header": {
+      "message_id": "3a6b8a9d-53c9-4058-957f-b0e51d229f8a",
+      "from": {
+        "id": "planner-1",
+        "type": "planner"
+      },
+      "to": [
+        {
+          "id": "operator-desk"
+        }
+      ],
+      "type": "approval_request",
+      "subject": "Утвердить назначение T-E2E-1",
+      "priority": 5,
+      "timestamp": "2026-12-07T23:13:37.198915169Z",
+      "version": "1.0",
+      "content_type": "application/json",
+      "content_length": 57
+    },
+    "payload": {
+      "amount": 11,
+      "task_id": "T-E2E-1",
+      "winner": "pump-agent-2"
+    }
+  },
+  "hitl_input_required_message": {
+    "messageId": "01a252c8-bdaf-78e1-8af1-4e6db1ce849b",
+    "contextId": "01a252c8-bdaf-776f-8ac2-fc6f4f651e0c",
+    "parts": [
+      {
+        "data": {
+          "approvers": [
+            "operator-1"
+          ],
+          "expected": "DataPart {approver, decision: approve|reject, comments}",
+          "request_id": "01a252c8-bdaf-76f2-a428-0aba349d7b7e",
+          "required_approvals": 1
+        }
+      }
+    ],
+    "role": "ROLE_AGENT",
+    "taskId": "01a252c8-bdaf-76f2-a428-0aba349d7b7e"
+  },
+  "hitl_decision_datapart": {
+    "approver": "operator-1",
+    "comments": "Согласовано: насос P-3 в режим 2, смена 2",
+    "decision": "approve"
+  },
+  "hitl_stored_records": [
+    {
+      "Request": {
+        "ID": "01a252c8-bdaf-76f2-a428-0aba349d7b7e",
+        "Title": "Утвердить назначение T-E2E-1",
+        "Description": "",
+        "Type": "decision",
+        "Context": {
+          "a2a_context_id": "01a252c8-bdaf-776f-8ac2-fc6f4f651e0c",
+          "payload": {
+            "amount": 11,
+            "task_id": "T-E2E-1",
+            "winner": "pump-agent-2"
+          }
+        },
+        "Options": [],
+        "RequiredApprovers": 1,
+        "AssignedApprovers": [
+          "operator-1"
+        ],
+        "CreatedAt": "2026-12-07T23:13:37.199555062Z",
+        "Deadline": "2026-12-07T23:14:37.199555175Z",
+        "Priority": 0,
+        "Status": "approved",
+        "Responses": [
+          {
+            "ApprovalID": "01a252c8-bdaf-76f2-a428-0aba349d7b7e",
+            "ApproverID": "operator-1",
+            "Decision": "approve",
+            "SelectedOption": "",
+            "Comments": "Согласовано: насос P-3 в режим 2, смена 2",
+            "Timestamp": "2026-12-07T23:13:37.201691669Z",
+            "Metadata": null
+          }
+        ],
+        "Metadata": {}
+      },
+      "Responses": [
+        {
+          "ApprovalID": "01a252c8-bdaf-76f2-a428-0aba349d7b7e",
+          "ApproverID": "operator-1",
+          "Decision": "approve",
+          "SelectedOption": "",
+          "Comments": "Согласовано: насос P-3 в режим 2, смена 2",
+          "Timestamp": "2026-12-07T23:13:37.201691669Z",
+          "Metadata": null
+        }
+      ],
+      "FinalStatus": "approved",
+      "CompletedAt": "2026-12-07T23:13:37.201692485Z",
+      "Duration": 2137518
+    }
+  ],
+  "kafka_event_bodies": [
+    {
+      "amount": 11,
+      "event": "tender_awarded",
+      "task_id": "T-E2E-1",
+      "winner": "pump-agent-2"
+    },
+    {
+      "a2a_task": "01a252c8-bdaf-76f2-a428-0aba349d7b7e",
+      "by": "operator-1",
+      "event": "assignment_approved",
+      "task_id": "T-E2E-1"
+    }
+  ],
+  "state_primary": {
+    "agreement": "7cdce70f-4d6a-4181-9f6b-bcdac90282ff",
+    "amount": 11,
+    "status": "approved",
+    "winner": "pump-agent-2"
+  },
+  "state_cache": {
+    "agreement": "7cdce70f-4d6a-4181-9f6b-bcdac90282ff",
+    "amount": 11,
+    "status": "approved",
+    "winner": "pump-agent-2"
+  },
+  "graph_backend": "neo4j",
+  "graph_relation": "(agent:pump-agent-2)-[:ASSIGNED]-\u003e(task:T-E2E-1)",
+  "document_backend": "mongodb",
+  "document": {
+    "Deadline": "0001-01-01T00:00:00Z",
+    "ID": "7cdce70f-4d6a-4181-9f6b-bcdac90282ff",
+    "Participants": [
+      "pump-agent-2"
+    ],
+    "SignedAt": "2026-12-07T23:13:37.198125691Z",
+    "StartTime": "2026-12-07T23:13:37.198125691Z",
+    "Status": "confirmed",
+    "TaskID": "T-E2E-1",
+    "Terms": {
+      "amount": 11,
+      "auction_id": "e2fc79ee-4be0-433f-8f2f-a9c47be819bb",
+      "currency": "units",
+      "estimated_duration": 60000000000,
+      "quality_estimate": 0.9
+    },
+    "WinningBid": {
+      "Amount": 11,
+      "Currency": "units",
+      "Guarantees": null,
+      "Resources": {
+        "CPUCores": 0,
+        "GPU": false,
+        "Memory": 0,
+        "Network": 0,
+        "Storage": 0
+      }
+    }
+  },
+  "spans": [
+    "a2a.discover",
+    "rules.opa.setpoint",
+    "auction.coordinate",
+    "a2a.hitl.approval",
+    "kafka.transaction",
+    "state.save",
+    "agent.planner.tender"
+  ],
+  "metrics": {
+    "maif_auction_tender_duration_seconds_count{status=\"awarded\"}": "1",
+    "maif_auction_tenders_total{status=\"awarded\"}": "1"
+  },
+  "total_ms": 302.157
+}

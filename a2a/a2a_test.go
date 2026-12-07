@@ -412,6 +412,29 @@ func TestHITL_CancelTask(t *testing.T) {
 	}
 }
 
+// Отмена задачи, запрос согласования которой уже отменён: итог тот же — canceled.
+func TestHITL_CancelAlreadyCanceled(t *testing.T) {
+	s, h := hitlServer(t)
+	c, err := Dial(context.Background(), s.BaseURL, ClientOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	m, _ := EnvelopeToMessage(envelope(t))
+	task := sendTask(t, c, m)
+	if err := h.CancelApproval(context.Background(), string(task.ID)); err != nil {
+		t.Fatal(err)
+	}
+	got, err := c.CancelTask(context.Background(), task.ID)
+	for i := 0; err != nil && i < 20; i++ {
+		time.Sleep(5 * time.Millisecond)
+		got, err = c.CancelTask(context.Background(), task.ID)
+	}
+	if err != nil || got.Status.State != spec.TaskStateCanceled {
+		t.Fatalf("cancel %v %v", got, err)
+	}
+}
+
 // --- конформанс по схемам ---
 
 // rpc — сырой JSON-RPC вызов; возвращает тело ответа.

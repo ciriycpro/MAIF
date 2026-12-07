@@ -108,6 +108,10 @@ func NewRegistryExecutor(d *Directory) a2asrv.AgentExecutor {
 				yield(nil, fmt.Errorf("a2a: registry: not a heartbeat: %v", err))
 				return
 			}
+			if err := checkMetaType(ec.Message, hb.Kind); err != nil {
+				yield(nil, fmt.Errorf("a2a: registry: %w", err))
+				return
+			}
 			err := d.Heartbeat(hb.AgentID) // время реестра, не часы агента
 			m := spec.NewMessage(spec.MessageRoleAgent, spec.NewDataPart(JSONValue(map[string]any{"kind": KindHeartbeatAck, "known": err == nil})))
 			m.SetMeta(MetaType, KindHeartbeatAck)
